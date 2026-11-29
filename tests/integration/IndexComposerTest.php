@@ -917,6 +917,41 @@ class IndexComposerTest extends DFXPRAY_Test_Case {
 	}
 
 	/**
+	 * While a one-off intention stands in for the usual one, only the
+	 * one-off is in the messages, daily and monthly; then the usual one is back.
+	 */
+	public function test_a_one_off_intention_hides_the_one_it_replaces(): void {
+		DFXPRAY_Settings::get_instance()->save_group(
+			$this->group,
+			array(
+				'index_layout' => 'proposals',
+				'index_header' => '*Daily*',
+				'index_footer' => '',
+			)
+		);
+		$this->freeze_time( '2026-09-01 10:00' );
+		$usual = array(
+			'beneficiary_name' => 'Ángela',
+			'relationship'     => 'hija de',
+			'topic'            => 'health',
+			'summary'          => 'fortaleza',
+		);
+		$id    = $this->make_active( $this->group, $usual );
+		$this->make_active( $this->group, array_merge( $usual, array( 'summary' => 'por su operación de vesícula', 'priority' => 'high', 'ends_on' => '2026-09-25', 'replaces_id' => $id ) ) );
+		$this->freeze_time( '2026-09-24 05:00' );
+		$composer = DFXPRAY_Index_Composer::get_instance();
+
+		$daily = $composer->compose( $this->group );
+		$this->assertStringContainsString( "*Especially*\n• Ángela, hija de Luis: por su operación de vesícula", $daily );
+		$this->assertSame( 1, substr_count( $daily, 'Ángela' ) );
+		$this->assertStringNotContainsString( 'fortaleza', $composer->compose( $this->group, 'monthly' ) );
+
+		$this->freeze_time( '2026-09-26 05:00' );
+		$this->assertStringContainsString( "*For the health of*\n• Ángela, hija de Luis", $composer->compose( $this->group ) );
+		$this->assertStringNotContainsString( 'vesícula', $composer->compose( $this->group ) );
+	}
+
+	/**
 	 * Immediate priority puts an intention first of all in "Especially",
 	 * with the departed just added and before the birthdays, whatever its
 	 * kind and however old, and nowhere else; in the monthly list too.

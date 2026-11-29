@@ -121,6 +121,9 @@ final class DFXPRAY_App_API {
 			case 'digest':
 				return $this->digest( (int) ( $request['group_id'] ?? 0 ) );
 
+			case 'replace_candidates':
+				return $this->replace_candidates( (int) ( $request['group_id'] ?? 0 ), (int) ( $request['intention_id'] ?? 0 ), (string) ( $request['beneficiary'] ?? '' ) );
+
 			case 'preview':
 				return $this->preview( (int) ( $request['group_id'] ?? 0 ), (int) ( $request['intention_id'] ?? 0 ), (array) ( $request['intention'] ?? array() ) );
 
@@ -214,6 +217,32 @@ final class DFXPRAY_App_API {
 		}
 
 		return $this->success( array( 'line' => $line ) );
+	}
+
+	/**
+	 * The intentions one may stand in for while it lasts (the same person
+	 * first), for the search of the intention form, scoped to the group.
+	 *
+	 * @param int    $group_id     Group.
+	 * @param int    $intention_id The intention being edited (0 for a new one).
+	 * @param string $beneficiary  Whom it is for, as typed in the form.
+	 */
+	private function replace_candidates( int $group_id, int $intention_id, string $beneficiary ): array {
+		$intentions = DFXPRAY_Intentions::get_instance();
+		$current    = $intention_id ? $intentions->get( $intention_id ) : null;
+		$groups     = DFXPRAY_Permissions::get_instance();
+		if ( ( $intention_id && ( ! $current || $current['group_id'] !== $group_id ) ) || ! $groups->can_manage_group( $group_id ) ) {
+			return $this->forbidden();
+		}
+
+		return $this->success(
+			array(
+				'items' => array_map(
+					array( $this, 'summary_of' ),
+					$intentions->replace_candidates( $group_id, $intention_id, sanitize_text_field( $beneficiary ), $current['replaces_id'] ?? null )
+				),
+			)
+		);
 	}
 
 	/**
@@ -380,12 +409,41 @@ final class DFXPRAY_App_API {
 
 		return $this->success(
 			array(
-				'intention' => $intention,
-				'line'      => DFXPRAY_Formatter::get_instance()->line( $intention ),
-				'updates'   => $updates,
-				'ask'       => DFXPRAY_Formatter::get_instance()->ask_link( $intention ),
-				'linked'    => $this->linked( $intention ),
+				'intention'   => $intention,
+				'line'        => DFXPRAY_Formatter::get_instance()->line( $intention ),
+				'updates'     => $updates,
+				'ask'         => DFXPRAY_Formatter::get_instance()->ask_link( $intention ),
+				'linked'      => $this->linked( $intention ),
+				'replaces'    => $this->replaces( $intention ),
+				'replaced_by' => array_map( array( $this, 'summary_of' ), DFXPRAY_Intentions::get_instance()->replaced_by( $intention['id'] ) ),
 			)
+		);
+	}
+
+	/**
+	 * The intention this one stands in for while it lasts, when it is in
+	 * the same group.
+	 *
+	 * @param array $intention Intention.
+	 * @return array{id:int, status:string, line:string}|null
+	 */
+	private function replaces( array $intention ): ?array {
+		$replaced = $intention['replaces_id'] ? DFXPRAY_Intentions::get_instance()->get( $intention['replaces_id'] ) : null;
+
+		return $replaced && $replaced['group_id'] === $intention['group_id'] ? $this->summary_of( $replaced ) : null;
+	}
+
+	/**
+	 * Id, status and line of an intention.
+	 *
+	 * @param array $intention Intention.
+	 * @return array{id:int, status:string, line:string}
+	 */
+	private function summary_of( array $intention ): array {
+		return array(
+			'id'     => $intention['id'],
+			'status' => $intention['status'],
+			'line'   => DFXPRAY_Formatter::get_instance()->line( $intention ),
 		);
 	}
 

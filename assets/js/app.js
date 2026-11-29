@@ -751,6 +751,20 @@
 			blocks.push( h( 'button', { type: 'button', class: 'dfx-button is-primary', onclick: () => act( id, 'reopen', {} ) }, S.reopen ) );
 		}
 
+		if ( result.data.replaces ) {
+			blocks.unshift( h( 'p', { class: 'dfx-card dfx-replaces' }, h( 'span', { class: 'dfx-label' }, S.standsInFor ), ' ', h( 'a', { href: '#', onclick: ( event ) => { event.preventDefault(); detail( result.data.replaces.id ); } }, result.data.replaces.line ) ) );
+		}
+		if ( result.data.replaced_by.length ) {
+			blocks.unshift(
+				h(
+					'div',
+					{ class: 'dfx-card dfx-replaced' },
+					h( 'p', {}, S.replacedBy ),
+					h( 'ul', {}, result.data.replaced_by.map( ( other ) => h( 'li', {}, h( 'a', { href: '#', onclick: ( event ) => { event.preventDefault(); detail( other.id ); } }, other.line ) ) ) )
+				)
+			);
+		}
+
 		const linked = result.data.linked;
 		const linkLabel = linked && ( 'thanksgiving' === it.type && 'thanksgiving' !== linked.type ? S.givesThanksFor : ( 'thanksgiving' === linked.type && 'thanksgiving' !== it.type ? S.itsThanksgiving : null ) );
 		if ( linkLabel ) {
@@ -786,6 +800,108 @@
 			blocks,
 			updates.length ? h( 'h2', {}, S.updates ) : null,
 			updates.length ? h( 'ul', { class: 'dfx-timeline' }, updates.map( ( u ) => h( 'li', {}, h( 'small', {}, formatDate( u.created_at, { day: 'numeric', month: 'long' } ) + ( u.author ? ' · ' + u.author : '' ) ), h( 'p', {}, u.body ) ) ) ) : null
+		);
+	}
+
+	// Letters without accents, in lower case, to search as people type.
+	function fold( text ) {
+		return String( text || '' ).normalize( 'NFD' ).replace( /[\u0300-\u036f]/g, '' ).toLowerCase();
+	}
+
+	/**
+	 * "Stands in for, while it lasts": a search among the current intentions
+	 * of the group (the same person first), every word typed in the line.
+	 * The choice travels in a hidden replaces_id field.
+	 *
+	 * @param {Object}  it    Intention.
+	 * @param {boolean} isNew Whether it is being added.
+	 */
+	function replacesField( it, isNew ) {
+		const value = h( 'input', { type: 'hidden', name: 'replaces_id', value: String( it.replaces_id || '' ) } );
+		const chosenText = h( 'span', {} );
+		const chosen = h(
+			'p',
+			{ class: 'dfx-replaces-chosen' },
+			chosenText,
+			' ',
+			h( 'button', { type: 'button', class: 'dfx-link', onclick: () => pick( null ) }, S.remove )
+		);
+		const listId = 'dfx-replaces-list';
+		const list = h( 'ul', { class: 'dfx-replaces-results', id: listId, role: 'listbox', hidden: true } );
+		const search = h( 'input', { type: 'search', id: 'dfx-replaces-search', placeholder: S.searchIntention, autocomplete: 'off', role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': 'false', 'aria-controls': listId } );
+		let candidates = null;
+
+		function show( line ) {
+			chosen.hidden = ! line;
+			chosenText.textContent = line || '';
+		}
+
+		function pick( item ) {
+			value.value = item ? String( item.id ) : '';
+			show( item ? item.line : '' );
+			search.value = '';
+			list.hidden = true;
+			search.setAttribute( 'aria-expanded', 'false' );
+		}
+
+		async function load() {
+			if ( null === candidates ) {
+				const who = search.form && search.form.elements.beneficiary_name ? search.form.elements.beneficiary_name.value : '';
+				const result = await api( 'replace_candidates', { group_id: it.group_id || state.group, intention_id: isNew ? 0 : it.id, beneficiary: who } );
+				candidates = result.ok ? result.data.items : [];
+			}
+			return candidates;
+		}
+
+		async function render() {
+			const items = await load();
+			const words = fold( search.value ).split( /\s+/ ).filter( Boolean );
+			const shown = items.filter( ( item ) => words.every( ( word ) => fold( item.line ).includes( word ) ) ).slice( 0, 8 );
+			list.replaceChildren(
+				...( shown.length
+					? shown.map( ( item ) =>
+							h(
+								'li',
+								{
+									role: 'option',
+									onmousedown: ( event ) => {
+										event.preventDefault();
+										pick( item );
+									},
+								},
+								item.line
+							)
+					  )
+					: [ h( 'li', { class: 'dfx-muted' }, S.noMatch ) ] )
+			);
+			list.hidden = false;
+			search.setAttribute( 'aria-expanded', 'true' );
+		}
+
+		search.addEventListener( 'focus', render );
+		search.addEventListener( 'input', render );
+		search.addEventListener( 'blur', () => {
+			list.hidden = true;
+			search.setAttribute( 'aria-expanded', 'false' );
+		} );
+		search.addEventListener( 'keydown', ( event ) => {
+			if ( 'Enter' === event.key ) {
+				// Never submit the form from the search box.
+				event.preventDefault();
+			}
+		} );
+
+		show( it.replaces_id && it.replaces ? it.replaces.line : '' );
+
+		return h(
+			'div',
+			{ class: 'dfx-field dfx-replaces-field' },
+			h( 'label', { class: 'dfx-label', for: 'dfx-replaces-search' }, S.standsIn ),
+			value,
+			chosen,
+			search,
+			list,
+			h( 'small', {}, S.standsInHelp )
 		);
 	}
 
@@ -836,7 +952,7 @@
 		const nextReview = isNew || 'pending' === it.status ? null : field( S.lookAgainOn, input( 'next_review', it.next_review, { type: 'date' } ) );
 		const preview = h( 'p', { class: 'dfx-preview-line', id: 'dfx-preview' } );
 		const previewNote = h( 'small', { class: 'dfx-preview-note' } );
-		const follow = [ nextReview, field( S.prayUntil, input( 'ends_on', it.ends_on, { type: 'date' } ), S.endsOnHelp ), box( 'to_ask', S.toAskMark, it.to_ask ) ];
+		const follow = [ nextReview, field( S.prayUntil, input( 'ends_on', it.ends_on, { type: 'date' } ), S.endsOnHelp ), replacesField( it, isNew ), box( 'to_ask', S.toAskMark, it.to_ask ) ];
 
 		const el = form(
 			( data ) => onsave( collect( data ) ),
@@ -992,7 +1108,7 @@
 		if ( ! result.ok ) {
 			return frame( h( 'p', { class: 'dfx-notice is-error' }, result.message ) );
 		}
-		const it = result.data.intention;
+		const it = Object.assign( {}, result.data.intention, { replaces: result.data.replaces } );
 		frame(
 			h( 'button', { type: 'button', class: 'dfx-back', onclick: () => history.back() }, '← ' + S.cancel ),
 			h( 'h2', {}, S.editIntention ),

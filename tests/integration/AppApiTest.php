@@ -123,7 +123,16 @@ class AppApiTest extends DFXPRAY_Test_Case {
 		$this->assertSame( array( $this->mine ), array_column( $this->call( 'bootstrap' )['data']['groups'], 'id' ) );
 		$this->assertTrue( $this->call( 'index', array( 'group_id' => $this->mine ) )['ok'] );
 		$this->assertSame( 'forbidden', $this->call( 'index', array( 'group_id' => $this->other ) )['code'] );
-		$this->assertSame( 'forbidden', $this->call( 'add_update', array( 'intention_id' => $id, 'body' => 'x' ) )['code'] );
+		$this->assertSame(
+			'forbidden',
+			$this->call(
+				'add_update',
+				array(
+					'intention_id' => $id,
+					'body'         => 'x',
+				)
+			)['code']
+		);
 		$this->assertSame( array(), DFXPRAY_Updates::get_instance()->for_intention( $id ) );
 	}
 
@@ -328,6 +337,63 @@ class AppApiTest extends DFXPRAY_Test_Case {
 	}
 
 	/**
+	 * The screen of an intention says which one it stands in for, and the
+	 * replaced one says which ones stand in for it now. A leader saves it
+	 * from the app; another group's intention cannot be chosen.
+	 */
+	public function test_get_tells_what_stands_in_for_what(): void {
+		$usual  = $this->make_active( $this->mine, array( 'summary' => 'fortaleza' ) );
+		$saved  = $this->call(
+			'save_intention',
+			array(
+				'group_id'  => $this->mine,
+				'intention' => $this->form_data(
+					array(
+						'summary'     => 'por su operación',
+						'replaces_id' => $usual,
+					)
+				),
+			)
+		);
+		$oneoff = $saved['id'];
+		$this->assertTrue( $saved['ok'], $saved['message'] );
+
+		$data = $this->call( 'get', array( 'intention_id' => $oneoff ) )['data'];
+		$this->assertSame( $usual, $data['replaces']['id'] );
+		$this->assertSame( 'Carmen, madre de Luis: fortaleza', $data['replaces']['line'] );
+		$this->assertSame( array(), $data['replaced_by'] );
+
+		$data = $this->call( 'get', array( 'intention_id' => $usual ) )['data'];
+		$this->assertNull( $data['replaces'] );
+		$this->assertSame( $oneoff, $data['replaced_by'][0]['id'] );
+		$this->assertSame( 'Carmen, madre de Luis: por su operación', $data['replaced_by'][0]['line'] );
+
+		// What it may stand in for: the same person first, never itself.
+		$marina     = $this->make_active( $this->mine, array( 'beneficiary_name' => 'Marina' ) );
+		$candidates = $this->call(
+			'replace_candidates',
+			array(
+				'group_id'     => $this->mine,
+				'intention_id' => $oneoff,
+				'beneficiary'  => 'Carmen Ruiz',
+			)
+		)['data']['items'];
+		$this->assertSame( array( $usual, $marina ), array_column( $candidates, 'id' ) );
+		$this->assertSame( 'Carmen, madre de Luis: fortaleza', $candidates[0]['line'] );
+
+		$foreign = $this->make_active( $this->other );
+		$result  = $this->call(
+			'save_intention',
+			array(
+				'intention_id' => $oneoff,
+				'intention'    => array( 'replaces_id' => $foreign ),
+			)
+		);
+		$this->assertFalse( $result['ok'] );
+		$this->assertSame( $usual, DFXPRAY_Intentions::get_instance()->get( $oneoff )['replaces_id'] );
+	}
+
+	/**
 	 * One intention with its updates, for its screen in the app.
 	 */
 	public function test_get(): void {
@@ -484,6 +550,17 @@ class AppApiTest extends DFXPRAY_Test_Case {
 		$this->assertSame( 'forbidden', $this->call( 'list', array( 'group_id' => $this->other ) )['code'] );
 		$this->assertSame( 'forbidden', $this->call( 'get', array( 'intention_id' => $id ) )['code'] );
 		$this->assertSame( 'forbidden', $this->call( 'members', array( 'group_id' => $this->other ) )['code'] );
+		$this->assertSame( 'forbidden', $this->call( 'replace_candidates', array( 'group_id' => $this->other ) )['code'] );
+		$this->assertSame(
+			'forbidden',
+			$this->call(
+				'replace_candidates',
+				array(
+					'group_id'     => $this->mine,
+					'intention_id' => $id,
+				)
+			)['code']
+		);
 		$this->assertSame( 'forbidden', $this->call( 'digest', array( 'group_id' => $this->other ) )['code'] );
 		$this->assertSame( 'forbidden', $this->call( 'send_digest_now', array( 'group_id' => $this->other ) )['code'] );
 		$this->assertSame( 'forbidden', $this->call( 'mark_shared', array( 'group_id' => $this->other ) )['code'] );

@@ -53,6 +53,7 @@ final class DFXPRAY_Intentions {
 		'requester_phone',
 		'to_ask',
 		'ends_on',
+		'replaces_id',
 	);
 
 	/**
@@ -164,6 +165,11 @@ final class DFXPRAY_Intentions {
 			return $this->summary_required_error();
 		}
 
+		$replaces = $this->check_replaces( $group_id, 0, $record['replaces_id'] ?? null );
+		if ( is_wp_error( $replaces ) ) {
+			return $replaces;
+		}
+
 		$record = array_merge(
 			$record,
 			array(
@@ -258,6 +264,13 @@ final class DFXPRAY_Intentions {
 
 		if ( 'pending' !== $current['status'] && '' === $record['summary'] ) {
 			return $this->summary_required_error();
+		}
+
+		if ( $record['replaces_id'] !== $current['replaces_id'] ) {
+			$replaces = $this->check_replaces( $current['group_id'], $id, $record['replaces_id'] );
+			if ( is_wp_error( $replaces ) ) {
+				return $replaces;
+			}
 		}
 
 		$asked_on = $this->asked_on( $data, $current['created_at'] );
@@ -825,14 +838,33 @@ final class DFXPRAY_Intentions {
 	 * @return array[]
 	 */
 	public function listable( int $group_id ): array {
-		$today = DFXPRAY_Clock::get_instance()->today();
-
-		return array_values(
+		$today   = DFXPRAY_Clock::get_instance()->today();
+		$current = array_values(
 			array_filter(
 				$this->query( $group_id, array( 'status' => self::LISTABLE_STATUSES ) ),
 				static fn( array $intention ): bool => null === $intention['ends_on'] || $intention['ends_on'] >= $today
 			)
 		);
+		// While one stands in for another, the other one is left out.
+		$replaced = array_fill_keys( array_filter( array_column( $current, 'replaces_id' ) ), true );
+
+		return array_values( array_filter( $current, static fn( array $intention ): bool => ! isset( $replaced[ $intention['id'] ] ) ) );
+	}
+
+	/**
+	 * The current intentions that stand in for one now, leaving it out of
+	 * the messages while they last.
+	 *
+	 * @param int $id Intention ID.
+	 * @return array[]
+	 */
+	public function replaced_by( int $id ): array {
+		$intention = $this->get( $id );
+		if ( ! $intention ) {
+			return array();
+		}
+
+		return array_values( array_filter( $this->listable( $intention['group_id'] ), static fn( array $i ): bool => $i['replaces_id'] === $id ) );
 	}
 
 	/**
@@ -964,6 +996,7 @@ final class DFXPRAY_Intentions {
 			'requester_phone'          => '',
 			'to_ask'                   => false,
 			'ends_on'                  => null,
+			'replaces_id'              => null,
 		);
 
 		$texts = array( 'requester_name', 'requester_contact', 'beneficiary_name', 'relationship', 'summary', 'requester_display_name', 'beneficiary_display_name', 'requester_first_name', 'beneficiary_first_name' );
@@ -1013,6 +1046,10 @@ final class DFXPRAY_Intentions {
 
 		if ( array_key_exists( 'key_dates', $data ) ) {
 			$r['key_dates'] = $this->sanitize_key_dates( (array) $data['key_dates'] );
+		}
+
+		if ( array_key_exists( 'replaces_id', $data ) ) {
+			$r['replaces_id'] = absint( $data['replaces_id'] ) ?: null;
 		}
 
 		$discretion = DFXPRAY_Discretion::get_instance();
@@ -1352,12 +1389,64 @@ final class DFXPRAY_Intentions {
 			'ack_sent'                 => (bool) $row['ack_sent'],
 			'source'                   => $row['source'],
 			'linked_id'                => null === $row['linked_id'] ? null : (int) $row['linked_id'],
+			'replaces_id'              => empty( $row['replaces_id'] ) ? null : (int) $row['replaces_id'],
 			'alerts_sent'              => is_array( $alerts ) ? $alerts : array(),
 			'created_at'               => $row['created_at'],
 			'updated_at'               => $row['updated_at'],
 			'activated_at'             => $row['activated_at'],
 			'closed_at'                => $row['closed_at'],
 		);
+	}
+
+	/**
+	 * The intentions one may stand in for: the current ones of its group,
+	 * not itself nor those that stand in for it, the same person first;
+	 * and the one it stands in for now, even if no longer current.
+	 *
+	 * @param int      $group_id    Group.
+	 * @param int      $id          Intention ID (0 for a new one).
+	 * @param string   $beneficiary Whom it is for, to put the same person first.
+	 * @param int|null $chosen      The one it stands in for now, if any.
+	 * @return array[]
+	 */
+	public function replace_candidates( int $group_id, int $id, string $beneficiary = '', ?int $chosen = null ): array {
+		$candidates = array_filter(
+			$this->query( $group_id, array( 'status' => self::LISTABLE_STATUSES ) ),
+			static fn( array $i ): bool => $i['id'] !== $id && ( ! $id || $i['replaces_id'] !== $id )
+		);
+		if ( $chosen && ! in_array( $chosen, array_column( $candidates, 'id' ), true ) ) {
+			$current = $this->get( $chosen );
+			if ( $current && $current['group_id'] === $group_id ) {
+				$candidates[] = $current;
+			}
+		}
+
+		$same = static fn( array $i ): bool => '' !== $beneficiary && 0 === strcasecmp( remove_accents( trim( $i['beneficiary_name'] ) ), remove_accents( trim( $beneficiary ) ) );
+		usort( $candidates, static fn( $a, $b ) => ( $same( $b ) <=> $same( $a ) ) ?: $b['id'] <=> $a['id'] );
+
+		return array_values( $candidates );
+	}
+
+	/**
+	 * Whether an intention may stand in for another: one of the same group,
+	 * not itself, and not one that already stands in for it.
+	 *
+	 * @param int      $group_id Group of the intention.
+	 * @param int      $id       Intention ID (0 when creating it).
+	 * @param int|null $target   The intention it stands in for, if any.
+	 * @return true|WP_Error
+	 */
+	private function check_replaces( int $group_id, int $id, ?int $target ) {
+		if ( null === $target ) {
+			return true;
+		}
+
+		$replaced = $this->get( $target );
+		if ( ! $replaced || $replaced['group_id'] !== $group_id || $target === $id || ( $id && $replaced['replaces_id'] === $id ) ) {
+			return new WP_Error( 'dfxpray_replaces_invalid', __( 'It can only stand in for another intention of the same group.', 'dfx-prayer-intentions' ) );
+		}
+
+		return true;
 	}
 
 	/**

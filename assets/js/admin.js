@@ -1,5 +1,6 @@
 /**
- * Panel helpers: Copy buttons, extra key-date rows and confirmations.
+ * Panel helpers: Copy buttons, extra key-date rows, the search of the
+ * intention another stands in for, and confirmations.
  */
 ( function () {
 	'use strict';
@@ -129,6 +130,150 @@
 			syncIntention( form );
 		} );
 		syncIntention( form );
+	} );
+
+	/*
+	 * "Stands in for, while it lasts": the list of intentions becomes a
+	 * search box. Every word typed must appear in the line, accents and case
+	 * aside; with nothing typed, the same person comes first.
+	 */
+	const fold = function ( text ) {
+		return String( text || '' ).normalize( 'NFD' ).replace( /[\u0300-\u036f]/g, '' ).toLowerCase();
+	};
+
+	document.querySelectorAll( '[data-dfxpray-replaces]' ).forEach( function ( cell, index ) {
+		const select = cell.querySelector( 'select' );
+		const options = Array.prototype.filter.call( select.options, function ( option ) {
+			return '' !== option.value;
+		} );
+		const listId = 'dfxpray-replaces-list-' + index;
+		let active = -1;
+		let shown = [];
+
+		const chosen = document.createElement( 'p' );
+		chosen.className = 'dfxpray-replaces-chosen';
+		const chosenText = document.createElement( 'span' );
+		const remove = document.createElement( 'button' );
+		remove.type = 'button';
+		remove.className = 'button-link';
+		remove.textContent = strings.remove || 'Remove';
+		chosen.append( chosenText, ' ', remove );
+
+		const search = document.createElement( 'input' );
+		search.type = 'search';
+		search.className = 'regular-text';
+		search.id = select.id;
+		search.placeholder = strings.searchIntention || '';
+		search.autocomplete = 'off';
+		search.setAttribute( 'role', 'combobox' );
+		search.setAttribute( 'aria-autocomplete', 'list' );
+		search.setAttribute( 'aria-expanded', 'false' );
+		search.setAttribute( 'aria-controls', listId );
+		select.id = select.id + '-select';
+		select.hidden = true;
+
+		const list = document.createElement( 'ul' );
+		list.id = listId;
+		list.className = 'dfxpray-replaces-results';
+		list.setAttribute( 'role', 'listbox' );
+		list.hidden = true;
+
+		select.after( chosen, search, list );
+
+		function showChosen() {
+			const option = select.selectedOptions[ 0 ];
+			chosen.hidden = ! option || '' === option.value;
+			chosenText.textContent = chosen.hidden ? '' : option.textContent;
+		}
+
+		function close() {
+			list.hidden = true;
+			search.setAttribute( 'aria-expanded', 'false' );
+			search.removeAttribute( 'aria-activedescendant' );
+			active = -1;
+		}
+
+		function choose( option ) {
+			select.value = option.value;
+			select.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+			search.value = '';
+			close();
+			showChosen();
+		}
+
+		function mark( position ) {
+			active = position;
+			list.querySelectorAll( '[role="option"]' ).forEach( function ( item, i ) {
+				item.setAttribute( 'aria-selected', i === active ? 'true' : 'false' );
+				if ( i === active ) {
+					search.setAttribute( 'aria-activedescendant', item.id );
+					item.scrollIntoView( { block: 'nearest' } );
+				}
+			} );
+		}
+
+		function render() {
+			const words = fold( search.value ).split( /\s+/ ).filter( Boolean );
+			shown = options.filter( function ( option ) {
+				const text = fold( option.textContent );
+				return words.every( function ( word ) {
+					return text.indexOf( word ) !== -1;
+				} );
+			} ).slice( 0, 8 );
+
+			list.textContent = '';
+			if ( ! shown.length ) {
+				const empty = document.createElement( 'li' );
+				empty.className = 'dfxpray-replaces-empty';
+				empty.textContent = strings.noMatch || '';
+				list.appendChild( empty );
+			}
+			shown.forEach( function ( option, i ) {
+				const item = document.createElement( 'li' );
+				item.id = listId + '-' + i;
+				item.setAttribute( 'role', 'option' );
+				item.textContent = option.textContent;
+				item.addEventListener( 'mousedown', function ( event ) {
+					event.preventDefault();
+					choose( option );
+				} );
+				list.appendChild( item );
+			} );
+			list.hidden = false;
+			search.setAttribute( 'aria-expanded', 'true' );
+			mark( -1 );
+		}
+
+		search.addEventListener( 'focus', render );
+		search.addEventListener( 'click', render );
+		search.addEventListener( 'input', render );
+		search.addEventListener( 'blur', close );
+		search.addEventListener( 'keydown', function ( event ) {
+			if ( 'ArrowDown' === event.key || 'ArrowUp' === event.key ) {
+				event.preventDefault();
+				if ( list.hidden ) {
+					render();
+				}
+				const step = 'ArrowDown' === event.key ? 1 : -1;
+				mark( Math.max( 0, Math.min( shown.length - 1, active + step ) ) );
+			} else if ( 'Enter' === event.key ) {
+				// Never submit the form from the search box.
+				event.preventDefault();
+				if ( shown[ active ] ) {
+					choose( shown[ active ] );
+				}
+			} else if ( 'Escape' === event.key ) {
+				close();
+			}
+		} );
+		remove.addEventListener( 'click', function () {
+			select.value = '';
+			select.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+			showChosen();
+			search.focus();
+		} );
+
+		showChosen();
 	} );
 
 	// Closing as answered with a thanksgiving: the line it will show in the

@@ -382,3 +382,56 @@
 .dfxpray-linked a {
 	font-weight: 600;
 }
+
+/* "Stands in for, while it lasts": the chosen intention and the search. */
+.dfxpray-replaces {
+	position: relative;
+}
+
+.dfxpray-replaces-chosen {
+	margin: 0 0 6px;
+	padding: 6px 10px;
+	border-left: 4px solid #2271b1;
+	background: #f0f6fc;
+}
+
+.dfxpray-replaces-chosen span {
+	font-weight: 600;
+}
+
+.dfxpray-replaces-results {
+	position: absolute;
+	z-index: 10;
+	max-width: 40em;
+	max-height: 18em;
+	margin: 2px 0 0;
+	padding: 0;
+	overflow-y: auto;
+	list-style: none;
+	background: #fff;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.dfxpray-replaces-results li {
+	margin: 0;
+	padding: 6px 10px;
+	cursor: pointer;
+}
+
+.dfxpray-replaces-results [aria-selected="true"],
+.dfxpray-replaces-results [role="option"]:hover {
+	color: #fff;
+	background: #2271b1;
+}
+
+.dfxpray-replaces-empty {
+	color: #646970;
+	cursor: default;
+}
+
+.dfxpray-replaced ul {
+	margin: 0 0 8px 1.5em;
+	list-style: disc;
+}

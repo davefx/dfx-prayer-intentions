@@ -290,3 +290,38 @@ test( 'the list filters by kind, status and name', async ( { page } ) => {
 	await expect( page.locator( '.dfxpray-table tbody' ) ).toContainText( 'Carmencita' );
 	await expect( page.locator( '.dfxpray-table tbody' ) ).not.toContainText( 'Pablito' );
 } );
+
+test( 'a one-off intention stands in for the usual one while it lasts, found with a search', async ( { page } ) => {
+	const usual = createIntention( group.id, { beneficiary_name: 'Ángela', relationship: 'hija de', summary: 'fortaleza' } );
+	createIntention( group.id, { beneficiary_name: 'Marina', relationship: 'esposa de', summary: 'problemas de salud' } );
+	const oneoff = createIntention( group.id, { beneficiary_name: 'Ángela', relationship: 'hija de', summary: 'por su operación de vesícula', ends_on: '2031-01-15' } );
+	await login( page, 'leader1' );
+	await page.goto( groupUrl( group.id, 'intentions', { view: 'edit', id: oneoff } ) );
+
+	const search = page.getByRole( 'combobox', { name: 'Stands in for, while it lasts' } );
+	await search.click();
+	// The same person comes first, before anything is typed.
+	await expect( page.getByRole( 'listbox' ).getByRole( 'option' ).first() ).toHaveText( /Ángela, hija de Luis: fortaleza/ );
+	await search.fill( 'mari' );
+	await expect( page.getByRole( 'listbox' ).getByRole( 'option' ) ).toHaveText( [ /Marina, esposa de Luis/ ] );
+	await search.fill( 'angela fort' );
+	await page.getByRole( 'listbox' ).getByRole( 'option', { name: /fortaleza/ } ).click();
+	await expect( page.locator( '.dfxpray-replaces-chosen' ) ).toContainText( 'Ángela, hija de Luis: fortaleza' );
+	await page.getByRole( 'button', { name: 'Save changes' } ).click();
+	await expect( page.locator( '.notice-success' ) ).toBeVisible();
+	await expect( page.locator( '.dfxpray-replaces-chosen' ) ).toContainText( 'Ángela, hija de Luis: fortaleza' );
+
+	await page.goto( groupUrl( group.id, 'digest' ) );
+	await expect( page.locator( '#dfxpray-digest-shareable' ) ).not.toHaveValue( /fortaleza/ );
+	await expect( page.locator( '#dfxpray-digest-shareable' ) ).toHaveValue( /por su operación de vesícula/ );
+
+	await page.goto( groupUrl( group.id, 'intentions', { view: 'edit', id: usual } ) );
+	await expect( page.locator( '.dfxpray-replaced' ) ).toContainText( 'While this one is current, this intention does not appear in the messages:' );
+	await page.locator( '.dfxpray-replaced' ).getByRole( 'link', { name: /vesícula/ } ).click();
+
+	await page.getByRole( 'button', { name: 'Remove' } ).click();
+	await expect( page.locator( '.dfxpray-replaces-chosen' ) ).toBeHidden();
+	await page.getByRole( 'button', { name: 'Save changes' } ).click();
+	await expect( page.locator( '.notice-success' ) ).toBeVisible();
+	await expect( page.locator( '.dfxpray-replaces-chosen' ) ).toBeHidden();
+} );

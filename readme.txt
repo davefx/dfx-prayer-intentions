@@ -4,7 +4,7 @@ Tags: prayer, church, parish, prayer requests, whatsapp
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.0.2611270
+Stable tag: 1.0.2611290
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -85,6 +85,9 @@ Each request carries an `X-DFXPray-Signature` header: `sha256=` followed by the 
 4. The monthly digest.
 
 == Changelog ==
+
+= 1.0.2611290 =
+* An intention can stand in for another while it lasts ("Stands in for, while it lasts", in the follow-up of the panel and of the app): for something one-off about someone we already pray for, such as an operation. While it is current, the usual intention leaves the messages, so the person is not named twice, and comes back by itself when it ends; its screen says which one stands in for it. The usual one is found with a search box, every word typed in its line, accents aside, with those of the same person first. Only intentions of the same group can be chosen.
 
 = 1.0.2611270 =
 * Immediate priority, above high: the intention goes first of all in "Especially", with the departed just added and before the birthdays, whatever its kind (a departed person or a thanksgiving too) and for as long as it has it; in the monthly list too. In the panel ("Mark as immediate priority", the Priority field and the filter) and in the app (its button and a Priority field instead of the urgent box).

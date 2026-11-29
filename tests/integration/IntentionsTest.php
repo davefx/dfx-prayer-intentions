@@ -613,6 +613,53 @@ class IntentionsTest extends DFXPRAY_Test_Case {
 	}
 
 	/**
+	 * A one-off intention can stand in for the usual one of the same group
+	 * while it lasts: the usual one leaves the listing and comes back by
+	 * itself when the one-off ends. It can be neither itself, nor another
+	 * group's, nor one that stands in for it.
+	 */
+	public function test_an_intention_can_replace_another_while_it_lasts(): void {
+		$i      = $this->intentions;
+		$usual  = $this->make_active( $this->group, array( 'beneficiary_name' => 'Ángela' ) );
+		$oneoff = $this->make_active(
+			$this->group,
+			array(
+				'beneficiary_name' => 'Ángela',
+				'summary'          => 'por su operación de vesícula',
+				'ends_on'          => '2026-09-25',
+				'replaces_id'      => $usual,
+			)
+		);
+
+		$this->assertSame( $usual, $i->get( $oneoff )['replaces_id'] );
+		$this->assertNull( $i->get( $usual )['replaces_id'] );
+		$this->assertSame( array( $oneoff ), array_column( $i->listable( $this->group ), 'id' ) );
+		$this->assertSame( array( $oneoff ), array_column( $i->replaced_by( $usual ), 'id' ) );
+
+		$this->freeze_time( '2026-09-26 10:00' );
+		$this->assertSame( array( $usual ), array_column( $i->listable( $this->group ), 'id' ) );
+		$this->assertSame( array(), $i->replaced_by( $usual ) );
+		$this->freeze_time( '2026-09-24 10:00' );
+
+		$other_group = $this->make_group( 'Other' );
+		$foreign     = $this->make_active( $other_group );
+		$this->assertWPError( $i->update( $oneoff, array( 'replaces_id' => $oneoff ) ) );
+		$this->assertWPError( $i->update( $oneoff, array( 'replaces_id' => $foreign ) ) );
+		$this->assertWPError( $i->update( $oneoff, array( 'replaces_id' => 999999 ) ) );
+		$this->assertWPError( $i->update( $usual, array( 'replaces_id' => $oneoff ) ) );
+		$this->assertWPError( $i->create( $other_group, $this->form_data( array( 'summary' => 'S', 'replaces_id' => $usual ) ), 'manual' ) );
+		$this->assertSame( $usual, $i->get( $oneoff )['replaces_id'] );
+
+		$this->assertTrue( $i->update( $oneoff, array( 'replaces_id' => '' ) ) );
+		$this->assertNull( $i->get( $oneoff )['replaces_id'] );
+		$this->assertCount( 2, $i->listable( $this->group ) );
+
+		// The form of the website cannot set it.
+		$pending = $this->make_pending( $this->group, array( 'replaces_id' => $usual ) );
+		$this->assertNull( $i->get( $pending )['replaces_id'] );
+	}
+
+	/**
 	 * Moving the day it reached the list to today never leaves it in the
 	 * future: a time later than now becomes now, or it would still be new
 	 * after today's message was shared.

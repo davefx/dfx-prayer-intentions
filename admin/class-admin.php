@@ -390,13 +390,16 @@ final class DFXPRAY_Admin {
 			'dfxpray-admin',
 			'dfxprayAdmin',
 			array(
-				'copied'        => __( 'Copied!', 'dfx-prayer-intentions' ),
-				'copy'          => __( 'Copy', 'dfx-prayer-intentions' ),
-				'confirmDelete' => __( 'This cannot be undone. Continue?', 'dfx-prayer-intentions' ),
-				'copyLink'      => __( 'Copy link', 'dfx-prayer-intentions' ),
-				'ajaxUrl'       => admin_url( 'admin-ajax.php' ),
-				'ajaxAction'    => DFXPRAY_App_API::AJAX_ACTION,
-				'nonce'         => wp_create_nonce( DFXPRAY_App_API::NONCE ),
+				'copied'          => __( 'Copied!', 'dfx-prayer-intentions' ),
+				'copy'            => __( 'Copy', 'dfx-prayer-intentions' ),
+				'confirmDelete'   => __( 'This cannot be undone. Continue?', 'dfx-prayer-intentions' ),
+				'copyLink'        => __( 'Copy link', 'dfx-prayer-intentions' ),
+				'remove'          => __( 'Remove', 'dfx-prayer-intentions' ),
+				'searchIntention' => __( 'Search by name or summary…', 'dfx-prayer-intentions' ),
+				'noMatch'         => __( 'No intention matches.', 'dfx-prayer-intentions' ),
+				'ajaxUrl'         => admin_url( 'admin-ajax.php' ),
+				'ajaxAction'      => DFXPRAY_App_API::AJAX_ACTION,
+				'nonce'           => wp_create_nonce( DFXPRAY_App_API::NONCE ),
 			)
 		);
 	}

@@ -1072,3 +1072,69 @@ h2.dfx-line {
 	background: #e3f4ea;
 	color: #1f8f4e;
 }
+
+/* "Stands in for, while it lasts": the chosen intention and the search. */
+.dfx-replaces-field {
+	position: relative;
+}
+
+.dfx-replaces-field input[type="search"] {
+	width: 100%;
+}
+
+.dfx-replaces-chosen {
+	margin: 0 0 8px;
+	padding: 8px 12px;
+	border-left: 4px solid var(--steel);
+	border-radius: 8px;
+	background: var(--bg);
+}
+
+.dfx-replaces-chosen span {
+	font-weight: 600;
+}
+
+.dfx-replaces-chosen[hidden],
+.dfx-replaces-results[hidden] {
+	display: none;
+}
+
+.dfx-replaces-results {
+	position: absolute;
+	right: 0;
+	left: 0;
+	z-index: 2;
+	max-height: 50vh;
+	margin: 4px 0 0;
+	padding: 4px 0;
+	overflow-y: auto;
+	list-style: none;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	background: var(--paper);
+	box-shadow: var(--shadow);
+}
+
+.dfx-replaces-results li {
+	padding: 10px 14px;
+	line-height: 1.3;
+}
+
+.dfx-replaces-results [role="option"] {
+	cursor: pointer;
+}
+
+.dfx-replaces-results [role="option"]:hover,
+.dfx-replaces-results [role="option"]:active {
+	background: var(--bg);
+}
+
+.dfx-replaces .dfx-label,
+.dfx-replaced p {
+	display: inline;
+}
+
+.dfx-replaced ul {
+	margin: 6px 0 0;
+	padding-left: 1.2em;
+}

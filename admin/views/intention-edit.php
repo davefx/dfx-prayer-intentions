@@ -47,6 +47,7 @@ $dfxpray_v      = $dfxpray_intention ?? array(
 	'priority'                 => 'normal',
 	'next_review'              => null,
 	'ends_on'                  => null,
+	'replaces_id'              => null,
 	'scope'                    => 'daily',
 	'topic'                    => '',
 	'requester_phone'          => '',
@@ -98,6 +99,30 @@ $dfxpray_others = array_diff( $dfxpray_perms->group_ids_for_user(), array( $dfxp
 					<?php echo esc_html( $dfxpray_link ); ?>
 					<a href="<?php echo esc_url( $dfxpray_link_url ); ?>"><?php echo esc_html( DFXPRAY_Formatter::get_instance()->line( $dfxpray_linked ) ); ?></a>
 				</p>
+			<?php endif; ?>
+			<?php $dfxpray_replaced_by = DFXPRAY_Intentions::get_instance()->replaced_by( $id ); ?>
+			<?php if ( $dfxpray_replaced_by ) : ?>
+				<div class="notice notice-info inline dfxpray-replaced">
+					<p><?php esc_html_e( 'While this one is current, this intention does not appear in the messages:', 'dfx-prayer-intentions' ); ?></p>
+					<ul>
+						<?php foreach ( $dfxpray_replaced_by as $dfxpray_other ) : ?>
+							<li><a href="
+							<?php
+							echo esc_url(
+								$dfxpray_admin->group_url(
+									$dfxpray_other['group_id'],
+									'intentions',
+									array(
+										'view' => 'edit',
+										'id'   => $dfxpray_other['id'],
+									)
+								)
+							);
+							?>
+											"><?php echo esc_html( DFXPRAY_Formatter::get_instance()->line( $dfxpray_other ) ); ?></a></li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
 			<?php endif; ?>
 		<?php endif; ?>
 
@@ -343,6 +368,18 @@ $dfxpray_others = array_diff( $dfxpray_perms->group_ids_for_user(), array( $dfxp
 						<td>
 							<input type="date" id="dfxpray-ends-on" name="intention[ends_on]" value="<?php echo esc_attr( (string) $dfxpray_v['ends_on'] ); ?>">
 							<p class="description"><?php esc_html_e( 'The day after, it leaves the messages and closes by itself.', 'dfx-prayer-intentions' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="dfxpray-replaces"><?php esc_html_e( 'Stands in for, while it lasts', 'dfx-prayer-intentions' ); ?></label></th>
+						<td class="dfxpray-replaces" data-dfxpray-replaces>
+							<select id="dfxpray-replaces" name="intention[replaces_id]">
+								<option value=""><?php esc_html_e( 'None', 'dfx-prayer-intentions' ); ?></option>
+								<?php foreach ( DFXPRAY_Intentions::get_instance()->replace_candidates( $dfxpray_intention['group_id'] ?? $group_id, $id, (string) $dfxpray_v['beneficiary_name'], $dfxpray_v['replaces_id'] ) as $dfxpray_candidate ) : ?>
+									<option value="<?php echo esc_attr( (string) $dfxpray_candidate['id'] ); ?>" <?php selected( $dfxpray_v['replaces_id'], $dfxpray_candidate['id'] ); ?>><?php echo esc_html( DFXPRAY_Formatter::get_instance()->line( $dfxpray_candidate ) ); ?></option>
+								<?php endforeach; ?>
+							</select>
+							<p class="description"><?php esc_html_e( 'For something one-off (an operation, a trip) about someone we already pray for: while this one is current, the one you choose leaves the messages, and it comes back by itself when this one ends.', 'dfx-prayer-intentions' ); ?></p>
 						</td>
 					</tr>
 					<tr>

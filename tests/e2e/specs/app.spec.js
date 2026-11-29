@@ -153,6 +153,28 @@ test( 'daily message and monthly list; the requester can be asked by WhatsApp', 
 	await expect( page.locator( '#dfx-message' ) ).not.toContainText( 'Marina' );
 } );
 
+test( 'in the app, a one-off intention stands in for the usual one, found with a search', async ( { page } ) => {
+	php( `DFXPRAY_Settings::get_instance()->save_group( ${ group.id }, array( 'index_layout' => 'proposals' ) ); echo 1;` );
+	createIntention( group.id, { beneficiary_name: 'Ángela', relationship: 'hija de', summary: 'fortaleza', topic: 'health' } );
+	createIntention( group.id, { beneficiary_name: 'Ángela', relationship: 'hija de', summary: 'por su operación de vesícula', priority: 'high' } );
+	await login( page, 'leader1' );
+	await page.goto( APP );
+	await page.getByRole( 'button', { name: 'Intentions' } ).click();
+	await page.locator( '.dfx-item', { hasText: 'vesícula' } ).click();
+	await page.getByRole( 'button', { name: 'Edit' } ).click();
+
+	await page.getByRole( 'combobox', { name: 'Stands in for, while it lasts' } ).fill( 'fortal' );
+	await page.getByRole( 'listbox' ).getByRole( 'option', { name: /Ángela, hija de Luis: fortaleza/ } ).click();
+	await expect( page.locator( '.dfx-replaces-chosen' ) ).toContainText( 'Ángela, hija de Luis: fortaleza' );
+	await page.getByRole( 'button', { name: 'Save changes' } ).click();
+	await expect( page.locator( '.dfx-notice' ) ).toBeVisible();
+	await expect( page.locator( '.dfx-replaces' ) ).toContainText( 'Stands in for: Ángela, hija de Luis: fortaleza' );
+
+	await page.getByRole( 'button', { name: 'Today' } ).click();
+	await expect( page.locator( '#dfx-message' ) ).toContainText( 'por su operación de vesícula' );
+	await expect( page.locator( '#dfx-message' ) ).not.toContainText( '*For the health of*' );
+} );
+
 test( 'the To ask tab groups by brother, with one WhatsApp question for all their intentions', async ( { page } ) => {
 	createIntention( group.id, { requester_name: 'Titón Alonso', requester_phone: '606 45 37 87', beneficiary_name: 'Juan Pablo', relationship: 'conocido de', summary: 'tumor cerebral', to_ask: '1' } );
 	createIntention( group.id, { requester_name: 'Titón Alonso', beneficiary_name: 'Beatriz', relationship: 'hija de un amigo de', summary: 'trasplante de riñón', to_ask: '1' } );

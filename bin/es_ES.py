@@ -783,4 +783,13 @@ T = {
 "Immediate: first of all in “Especially”, before the birthdays": "Inmediata: lo primero de «Especialmente», antes de los cumpleaños",
 "Mark as immediate priority": "Marcar prioridad inmediata",
 "Immediate": "Inmediata",
+"Stands in for, while it lasts": "Sustituye, mientras dure, a",
+"For something one-off (an operation, a trip) about someone we already pray for: while this one is current, the one you choose leaves the messages, and it comes back by itself when this one ends.": "Para algo puntual (una operación, un viaje) de alguien por quien ya pedimos: mientras esta siga vigente, la que elijas sale de los mensajes, y vuelve sola cuando esta termine.",
+"Stands in for:": "Sustituye a:",
+"While this one is current, this intention does not appear in the messages:": "Mientras esta siga vigente, esta intención no sale en los mensajes:",
+"Search by name or summary…": "Busca por nombre o resumen…",
+"No intention matches.": "Ninguna intención coincide.",
+"Remove": "Quitar",
+"None": "Ninguna",
+"It can only stand in for another intention of the same group.": "Solo puede sustituir a otra intención del mismo grupo.",
 }

@@ -2,13 +2,13 @@
 
 English version: [DFX Prayer Intentions User Manual](../en/README.md)
 
-Versión 1.0.2611270 · noviembre de 2026
+Versión 1.0.2611290 · noviembre de 2026
 
 Este manual también está en el propio panel, en «Intenciones de oración › Manual», con sus capturas.
 
 ## Qué es y para quién
 
-DFX Prayer Intentions ayuda a los responsables de un grupo de oración a llevar las intenciones que reciben, decidir cómo se nombra a cada persona y compartir cada día un mensaje con el grupo. Este manual cubre la versión 1.0.2611270 del plugin para WordPress y su app para el móvil.
+DFX Prayer Intentions ayuda a los responsables de un grupo de oración a llevar las intenciones que reciben, decidir cómo se nombra a cada persona y compartir cada día un mensaje con el grupo. Este manual cubre la versión 1.0.2611290 del plugin para WordPress y su app para el móvil.
 
 Las capturas de este manual son de una web de pruebas con datos inventados.
 
@@ -194,7 +194,9 @@ La ficha tiene cinco pasos, los mismos que en la app. Los campos que no aplican 
 2. **«Por quién rezamos»**: «Por sí mismo», o el nombre, cómo le llamamos, «Qué es de quien lo pide» («madre de») y «Es de nuestro grupo».
 3. **«Qué pasa»**: el tipo («Situación», «Algo con fecha», «Fallecimiento», «Acción de gracias»), la fecha y la hora, «Recordarlo cada año» para los difuntos, las «Fechas señaladas» (funeral, misa de mes, cita médica…) y «Lo que nos contó», que nunca se publica.
 4. **«Cómo sale en el mensaje»**: el «Resumen», una vista previa de la línea, el mensaje («Mensaje diario» o «Solo la lista mensual»), el tema (General, Salud, Estudios y trabajo, Económicos o legales, Actualidad), la prioridad («Urgente: abre “Especialmente”» o «Inmediata: lo primero de “Especialmente”, antes de los cumpleaños») y, plegado, «Discreción y nombres».
-5. **«Seguimiento»**: «Volver a mirarla el» (la próxima revisión), «O rezar solo hasta el» (deja de salir y se cierra sola al día siguiente) y «Pendiente de preguntar», con el botón para preguntar por WhatsApp.
+5. **«Seguimiento»**: «Volver a mirarla el» (la próxima revisión), «O rezar solo hasta el» (deja de salir y se cierra sola al día siguiente), «Sustituye, mientras dure, a» y «Pendiente de preguntar», con el botón para preguntar por WhatsApp.
+
+**Algo puntual de alguien por quien ya pedimos.** Si mañana operan a alguien que ya está en la lista, añade una intención nueva para la operación, con «O rezar solo hasta el» el día de la operación, y en «Sustituye, mientras dure, a» busca su intención de siempre: escribe parte del nombre o del resumen y elígela de la lista (las de la misma persona salen primero). Mientras la nueva siga vigente, la de siempre no sale en los mensajes, así que no se nombra dos veces; cuando la nueva termina, la de siempre vuelve sola. La ficha de la de siempre avisa de qué intención la sustituye ahora. Para deshacerlo, pulsa «Quitar» y guarda.
 
 En «Discreción y nombres» se puede poner una descripción en lugar del nombre, como «La hija de N.H. Juan». Sustituye toda la descripción de la persona, no admite apellidos con discreción de nombre de pila y nunca puede revelar más de lo que permite el nivel.
 
