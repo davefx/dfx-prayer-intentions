@@ -51,6 +51,18 @@ class InstallerTest extends DFXPRAY_Test_Case {
 	}
 
 	/**
+	 * The schema is brought up to date on every request, before anything
+	 * else of the plugin runs: the routines reach the site through REST and
+	 * WP-CLI, where admin_init never fires.
+	 */
+	public function test_upgrade_runs_on_every_request_before_the_plugin_works(): void {
+		$installer = DFXPRAY_Installer::get_instance();
+
+		$this->assertSame( 0, has_action( 'init', array( $installer, 'maybe_upgrade' ) ) );
+		$this->assertFalse( has_action( 'admin_init', array( $installer, 'maybe_upgrade' ) ) );
+	}
+
+	/**
 	 * Administrators can manage intentions too.
 	 */
 	public function test_grants_capability_to_administrators(): void {

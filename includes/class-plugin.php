@@ -34,7 +34,8 @@ final class DFXPRAY_Plugin {
 
 		add_filter( 'cron_schedules', array( $this, 'add_cron_schedule' ) ); // phpcs:ignore WordPress.WP.CronInterval.CronSchedulesInterval -- Hour alerts need a five-minute tick.
 		add_action( 'init', array( $this, 'load_textdomain' ), 1 );
-		add_action( 'admin_init', array( DFXPRAY_Installer::get_instance(), 'maybe_upgrade' ) );
+		// Before anything else, and on every request: routines come through REST and WP-CLI, where admin_init never fires.
+		add_action( 'init', array( DFXPRAY_Installer::get_instance(), 'maybe_upgrade' ), 0 );
 
 		DFXPRAY_Scheduler::get_instance()->register_hooks();
 		DFXPRAY_Notifier::get_instance()->register_hooks();

@@ -4,7 +4,7 @@ Tags: prayer, church, parish, prayer requests, whatsapp
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.0.2611290
+Stable tag: 1.0.2611291
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -85,6 +85,9 @@ Each request carries an `X-DFXPray-Signature` header: `sha256=` followed by the 
 4. The monthly digest.
 
 == Changelog ==
+
+= 1.0.2611291 =
+* The database is brought up to date on every request, not only when someone opens the panel: routines that reach the site through REST or WP-CLI no longer run new code over the old schema after an update.
 
 = 1.0.2611290 =
 * An intention can stand in for another while it lasts ("Stands in for, while it lasts", in the follow-up of the panel and of the app): for something one-off about someone we already pray for, such as an operation. While it is current, the usual intention leaves the messages, so the person is not named twice, and comes back by itself when it ends; its screen says which one stands in for it. The usual one is found with a search box, every word typed in its line, accents aside, with those of the same person first. Only intentions of the same group can be chosen.
