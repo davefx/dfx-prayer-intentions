@@ -54,6 +54,9 @@ final class DFXPRAY_Intentions {
 		'to_ask',
 		'ends_on',
 		'replaces_id',
+		'raised_priority',
+		'raised_from',
+		'raised_until',
 	);
 
 	/**
@@ -848,7 +851,59 @@ final class DFXPRAY_Intentions {
 		// While one stands in for another, the other one is left out.
 		$replaced = array_fill_keys( array_filter( array_column( $current, 'replaces_id' ) ), true );
 
-		return array_values( array_filter( $current, static fn( array $intention ): bool => ! isset( $replaced[ $intention['id'] ] ) ) );
+		return array_map(
+			array( $this, 'with_raised_priority' ),
+			array_values( array_filter( $current, static fn( array $intention ): bool => ! isset( $replaced[ $intention['id'] ] ) ) )
+		);
+	}
+
+	/**
+	 * The intention with the priority it has today: the raised one, from
+	 * its first day to its last one, when it is higher than its own.
+	 *
+	 * @param array $intention Intention.
+	 * @return array
+	 */
+	public function with_raised_priority( array $intention ): array {
+		$raised = $intention['raised_priority'] ?? null;
+		if ( null === $raised || null === $intention['raised_from'] ) {
+			return $intention;
+		}
+
+		$today = DFXPRAY_Clock::get_instance()->today();
+		$until = $intention['raised_until'] ?? $intention['raised_from'];
+		if ( $today >= $intention['raised_from'] && $today <= $until && self::priority_rank( array( 'priority' => $raised ) ) > self::priority_rank( $intention ) ) {
+			$intention['priority'] = $raised;
+		}
+
+		return $intention;
+	}
+
+	/**
+	 * Check the days the priority is raised: a higher priority and a first
+	 * day, the last one not before it (empty, the same day). Without a
+	 * priority to raise to, the days are cleared.
+	 *
+	 * @param array $r Record being built.
+	 * @return array|WP_Error The record, completed.
+	 */
+	private function check_raised( array $r ) {
+		if ( null === $r['raised_priority'] ) {
+			$r['raised_from']  = null;
+			$r['raised_until'] = null;
+			return $r;
+		}
+
+		$error = new WP_Error( 'dfxpray_raised_invalid', __( 'To raise the priority for some days, choose high or immediate and the first day, and a last day not before it.', 'dfx-prayer-intentions' ) );
+		if ( ! in_array( $r['raised_priority'], array( 'high', 'immediate' ), true ) || null === $r['raised_from'] || ! $this->is_valid_date( $r['raised_from'] ) ) {
+			return $error;
+		}
+		$r['raised_until'] = $r['raised_until'] ?? $r['raised_from'];
+		if ( ! $this->is_valid_date( $r['raised_until'] ) || $r['raised_until'] < $r['raised_from'] ) {
+			return $error;
+		}
+
+		return $r;
 	}
 
 	/**
@@ -997,6 +1052,9 @@ final class DFXPRAY_Intentions {
 			'to_ask'                   => false,
 			'ends_on'                  => null,
 			'replaces_id'              => null,
+			'raised_priority'          => null,
+			'raised_from'              => null,
+			'raised_until'             => null,
 		);
 
 		$texts = array( 'requester_name', 'requester_contact', 'beneficiary_name', 'relationship', 'summary', 'requester_display_name', 'beneficiary_display_name', 'requester_first_name', 'beneficiary_first_name' );
@@ -1050,6 +1108,16 @@ final class DFXPRAY_Intentions {
 
 		if ( array_key_exists( 'replaces_id', $data ) ) {
 			$r['replaces_id'] = absint( $data['replaces_id'] ) ?: null;
+		}
+
+		if ( array_key_exists( 'raised_priority', $data ) ) {
+			$r['raised_priority'] = sanitize_key( (string) $data['raised_priority'] ) ?: null;
+		}
+		foreach ( array( 'raised_from', 'raised_until' ) as $field ) {
+			if ( array_key_exists( $field, $data ) ) {
+				$value       = trim( (string) $data[ $field ] );
+				$r[ $field ] = '' === $value ? null : $value;
+			}
 		}
 
 		$discretion = DFXPRAY_Discretion::get_instance();
@@ -1124,6 +1192,12 @@ final class DFXPRAY_Intentions {
 		if ( ! in_array( $r['priority'], self::PRIORITIES, true ) ) {
 			return new WP_Error( 'dfxpray_priority_invalid', __( 'Unknown priority.', 'dfx-prayer-intentions' ) );
 		}
+
+		$raised = $this->check_raised( $r );
+		if ( is_wp_error( $raised ) ) {
+			return $raised;
+		}
+		$r = $raised;
 
 		if ( ! in_array( $r['scope'], self::SCOPES, true ) ) {
 			return new WP_Error( 'dfxpray_scope_invalid', __( 'Choose whether it goes in the daily or the monthly message.', 'dfx-prayer-intentions' ) );
@@ -1390,6 +1464,9 @@ final class DFXPRAY_Intentions {
 			'source'                   => $row['source'],
 			'linked_id'                => null === $row['linked_id'] ? null : (int) $row['linked_id'],
 			'replaces_id'              => empty( $row['replaces_id'] ) ? null : (int) $row['replaces_id'],
+			'raised_priority'          => empty( $row['raised_priority'] ) ? null : $row['raised_priority'],
+			'raised_from'              => empty( $row['raised_from'] ) ? null : $row['raised_from'],
+			'raised_until'             => empty( $row['raised_until'] ) ? null : $row['raised_until'],
 			'alerts_sent'              => is_array( $alerts ) ? $alerts : array(),
 			'created_at'               => $row['created_at'],
 			'updated_at'               => $row['updated_at'],

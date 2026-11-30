@@ -122,7 +122,7 @@ test( 'the list shows the urgent ones first, then the most recent', async ( { pa
 	await page.getByRole( 'button', { name: 'Mark as immediate priority' } ).click();
 	await expect( page.getByRole( 'button', { name: 'Back to normal priority' } ) ).toBeVisible();
 	await page.getByRole( 'button', { name: 'Edit' } ).click();
-	await expect( page.getByLabel( 'Priority' ) ).toHaveValue( 'immediate' );
+	await expect( page.locator( 'select[name="priority"]' ) ).toHaveValue( 'immediate' );
 } );
 
 test( 'daily message and monthly list; the requester can be asked by WhatsApp', async ( { page } ) => {
@@ -172,6 +172,31 @@ test( 'in the app, a one-off intention stands in for the usual one, found with a
 
 	await page.getByRole( 'button', { name: 'Today' } ).click();
 	await expect( page.locator( '#dfx-message' ) ).toContainText( 'por su operación de vesícula' );
+	await expect( page.locator( '#dfx-message' ) ).not.toContainText( '*For the health of*' );
+} );
+
+test( 'in the app, the priority can be raised for some days', async ( { page } ) => {
+	php( `DFXPRAY_Settings::get_instance()->save_group( ${ group.id }, array( 'index_layout' => 'proposals' ) ); echo 1;` );
+	const id = createIntention( group.id, { beneficiary_name: 'Beatriz', relationship: '', summary: 'trasplante de riñón', topic: 'health' } );
+	const before = php( "echo wp_json_encode( DFXPRAY_Clock::get_instance()->local( DFXPRAY_Clock::get_instance()->today() )->modify( '-10 days' )->format( 'Y-m-d' ) );" );
+	const today = php( 'echo wp_json_encode( DFXPRAY_Clock::get_instance()->today() );' );
+	const tomorrow = php( "echo wp_json_encode( DFXPRAY_Clock::get_instance()->local( DFXPRAY_Clock::get_instance()->today() )->modify( '+1 day' )->format( 'Y-m-d' ) );" );
+	php( `DFXPRAY_Intentions::get_instance()->update( ${ id }, array( 'asked_on' => '${ before }', 'listed_on' => '${ before }' ) ); echo 1;` );
+	await login( page, 'leader1' );
+	await page.goto( APP );
+	await page.getByRole( 'button', { name: 'Intentions' } ).click();
+	await page.locator( '.dfx-item', { hasText: 'Beatriz' } ).click();
+	await page.getByRole( 'button', { name: 'Edit' } ).click();
+
+	await page.getByLabel( 'Raise it some days' ).selectOption( 'immediate' );
+	await page.getByLabel( 'From', { exact: true } ).fill( today );
+	await page.getByLabel( 'Until (empty: a single day)' ).fill( tomorrow );
+	await page.getByRole( 'button', { name: 'Save changes' } ).click();
+	await expect( page.locator( '.dfx-notice' ) ).toBeVisible();
+	await expect( page.locator( '.dfx-raised-note' ) ).toContainText( 'Priority raised from' );
+
+	await page.getByRole( 'button', { name: 'Today' } ).click();
+	await expect( page.locator( '#dfx-message' ) ).toContainText( '*Especially*' );
 	await expect( page.locator( '#dfx-message' ) ).not.toContainText( '*For the health of*' );
 } );
 

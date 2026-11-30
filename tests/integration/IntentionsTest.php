@@ -660,6 +660,62 @@ class IntentionsTest extends DFXPRAY_Test_Case {
 	}
 
 	/**
+	 * The priority can be raised for some days only (the day of an
+	 * operation): the messages use it from the first day to the last one,
+	 * and the stored priority is used again by itself the day after.
+	 */
+	public function test_priority_can_be_raised_for_some_days(): void {
+		$i  = $this->intentions;
+		$id = $this->make_active(
+			$this->group,
+			array(
+				'raised_priority' => 'high',
+				'raised_from'     => '2026-09-26',
+				'raised_until'    => '2026-09-27',
+			)
+		);
+		$stored = $i->get( $id );
+		$this->assertSame( 'normal', $stored['priority'] );
+		$this->assertSame( 'high', $stored['raised_priority'] );
+		$this->assertSame( '2026-09-26', $stored['raised_from'] );
+		$this->assertSame( '2026-09-27', $stored['raised_until'] );
+
+		$priority = fn(): string => array_column( $i->listable( $this->group ), 'priority', 'id' )[ $id ];
+		$this->assertSame( 'normal', $priority() );
+		$this->freeze_time( '2026-09-26 00:10' );
+		$this->assertSame( 'high', $priority() );
+		$this->freeze_time( '2026-09-27 23:50' );
+		$this->assertSame( 'high', $priority() );
+		$this->freeze_time( '2026-09-28 00:10' );
+		$this->assertSame( 'normal', $priority() );
+		$this->assertSame( 'normal', $i->get( $id )['priority'] );
+
+		// It never lowers a higher priority.
+		$this->freeze_time( '2026-09-26 10:00' );
+		$this->assertTrue( $i->set_priority( $id, 'immediate' ) );
+		$this->assertSame( 'immediate', $priority() );
+
+		// A single day: the last day may be left empty.
+		$this->assertTrue( $i->update( $id, array( 'raised_priority' => 'immediate', 'raised_from' => '2026-09-30', 'raised_until' => '' ) ) );
+		$this->assertSame( '2026-09-30', $i->get( $id )['raised_until'] );
+
+		// Without a priority to raise to, the days are cleared.
+		$this->assertTrue( $i->update( $id, array( 'raised_priority' => '', 'raised_from' => '2026-09-30', 'raised_until' => '2026-10-01' ) ) );
+		$this->assertNull( $i->get( $id )['raised_priority'] );
+		$this->assertNull( $i->get( $id )['raised_from'] );
+		$this->assertNull( $i->get( $id )['raised_until'] );
+
+		$this->assertWPError( $i->update( $id, array( 'raised_priority' => 'high', 'raised_from' => '', 'raised_until' => '2026-10-01' ) ) );
+		$this->assertWPError( $i->update( $id, array( 'raised_priority' => 'high', 'raised_from' => '2026-10-02', 'raised_until' => '2026-10-01' ) ) );
+		$this->assertWPError( $i->update( $id, array( 'raised_priority' => 'normal', 'raised_from' => '2026-10-01' ) ) );
+		$this->assertWPError( $i->update( $id, array( 'raised_priority' => 'urgent', 'raised_from' => '2026-10-01' ) ) );
+
+		// The form of the website cannot set it.
+		$pending = $this->make_pending( $this->group, array( 'raised_priority' => 'high', 'raised_from' => '2026-09-26' ) );
+		$this->assertNull( $i->get( $pending )['raised_priority'] );
+	}
+
+	/**
 	 * Moving the day it reached the list to today never leaves it in the
 	 * future: a time later than now becomes now, or it would still be new
 	 * after today's message was shared.

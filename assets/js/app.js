@@ -751,6 +751,19 @@
 			blocks.push( h( 'button', { type: 'button', class: 'dfx-button is-primary', onclick: () => act( id, 'reopen', {} ) }, S.reopen ) );
 		}
 
+		if ( it.raised_priority && it.raised_from ) {
+			const day = ( value ) => formatDate( value, { weekday: 'long', day: 'numeric', month: 'long' } );
+			blocks.unshift(
+				h(
+					'p',
+					{ class: 'dfx-card dfx-raised-note' },
+					( it.raised_until && it.raised_until !== it.raised_from ? S.raisedDays : S.raisedDay )
+						.replace( '%1$s', day( it.raised_from ) )
+						.replace( '%2$s', day( it.raised_until || it.raised_from ) )
+						.replace( '%s', day( it.raised_from ) )
+				)
+			);
+		}
 		if ( result.data.replaces ) {
 			blocks.unshift( h( 'p', { class: 'dfx-card dfx-replaces' }, h( 'span', { class: 'dfx-label' }, S.standsInFor ), ' ', h( 'a', { href: '#', onclick: ( event ) => { event.preventDefault(); detail( result.data.replaces.id ); } }, result.data.replaces.line ) ) );
 		}
@@ -986,6 +999,13 @@
 				radios( 'scope', C.scopes, it.scope || 'daily' ),
 				field( S.topic, select( 'topic', C.topics, it.topic || '' ) ),
 				field( S.priority, select( 'priority', C.priorities, it.priority || 'normal' ) ),
+				h(
+					'div',
+					{ class: 'dfx-raised' },
+					field( S.raiseSomeDays, select( 'raised_priority', Object.assign( { '': S.no }, Object.fromEntries( Object.entries( C.priorities ).slice( 1 ) ) ), it.raised_priority || '' ) ),
+					field( S.from, input( 'raised_from', it.raised_from, { type: 'date' } ) ),
+					field( S.raisedUntil, input( 'raised_until', it.raised_until, { type: 'date' } ), S.raisedHelp )
+				),
 				h(
 					'details',
 					{ class: 'dfx-more' },

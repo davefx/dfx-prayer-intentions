@@ -1138,3 +1138,13 @@ h2.dfx-line {
 	margin: 6px 0 0;
 	padding-left: 1.2em;
 }
+
+/* Priority raised for some days. */
+.dfx-raised {
+	display: grid;
+	gap: 8px;
+}
+
+.dfx-raised-note {
+	font-weight: 600;
+}

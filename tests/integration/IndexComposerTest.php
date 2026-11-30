@@ -952,6 +952,47 @@ class IndexComposerTest extends DFXPRAY_Test_Case {
 	}
 
 	/**
+	 * An intention whose priority is raised for some days opens
+	 * "Especially" those days only, and goes back to its topic after.
+	 */
+	public function test_a_raised_priority_opens_especially_only_those_days(): void {
+		DFXPRAY_Settings::get_instance()->save_group(
+			$this->group,
+			array(
+				'index_layout' => 'proposals',
+				'index_header' => '*Daily*',
+				'index_footer' => '',
+			)
+		);
+		$this->freeze_time( '2026-09-01 10:00' );
+		$this->make_active(
+			$this->group,
+			array(
+				'beneficiary_name' => 'Beatriz',
+				'relationship'     => 'hija de',
+				'topic'            => 'health',
+				'summary'          => 'trasplante de riñón',
+				'raised_priority'  => 'high',
+				'raised_from'      => '2026-09-24',
+				'raised_until'     => '2026-09-24',
+			)
+		);
+		$composer = DFXPRAY_Index_Composer::get_instance();
+
+		$this->freeze_time( '2026-09-23 05:00' );
+		$this->assertStringNotContainsString( '*Especially*', $composer->compose( $this->group ) );
+
+		$this->freeze_time( '2026-09-24 05:00' );
+		$daily = $composer->compose( $this->group );
+		$this->assertStringContainsString( "*Especially*\n• Beatriz, hija de Luis: trasplante de riñón", $daily );
+		$this->assertSame( 1, substr_count( $daily, 'Beatriz' ) );
+
+		$this->freeze_time( '2026-09-25 05:00' );
+		$this->assertStringContainsString( "*For the health of*\n• Beatriz, hija de Luis", $composer->compose( $this->group ) );
+		$this->assertStringNotContainsString( '*Especially*', $composer->compose( $this->group ) );
+	}
+
+	/**
 	 * Immediate priority puts an intention first of all in "Especially",
 	 * with the departed just added and before the birthdays, whatever its
 	 * kind and however old, and nowhere else; in the monthly list too.

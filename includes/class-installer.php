@@ -19,7 +19,7 @@ final class DFXPRAY_Installer {
 	/**
 	 * Schema version. Bump it whenever get_schema() changes.
 	 */
-	public const DB_VERSION = '12';
+	public const DB_VERSION = '13';
 
 	/**
 	 * The capability that gives access to the leaders' panel.
@@ -178,6 +178,9 @@ CREATE TABLE {$t['intentions']} (
   source varchar(10) NOT NULL DEFAULT 'form',
   linked_id bigint(20) unsigned NULL,
   replaces_id bigint(20) unsigned NULL,
+  raised_priority varchar(10) NULL,
+  raised_from date NULL,
+  raised_until date NULL,
   alerts_sent text NULL,
   created_at datetime NOT NULL,
   updated_at datetime NOT NULL,

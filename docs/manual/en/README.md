@@ -2,13 +2,13 @@
 
 Versión en español: [Manual de DFX Prayer Intentions](../es/README.md)
 
-Version 1.0.2611291 · November 2026
+Version 1.0.2611300 · November 2026
 
 This manual is also in the panel itself, under "Prayer intentions › Manual", with its screenshots.
 
 ## What it is and who it is for
 
-DFX Prayer Intentions helps the leaders of a prayer group keep track of the intentions they receive, decide how each person is named, and share a message with the group every day. This manual covers version 1.0.2611291 of the WordPress plugin and of its app for phones.
+DFX Prayer Intentions helps the leaders of a prayer group keep track of the intentions they receive, decide how each person is named, and share a message with the group every day. This manual covers version 1.0.2611300 of the WordPress plugin and of its app for phones.
 
 The screenshots in this manual come from a test site with made-up data.
 
@@ -193,8 +193,10 @@ The card has five steps, the same as in the app. Fields that do not apply to the
 1. **"Who asks"**: "Full name", "How we call them" (a nickname or a compound name: Toni, Juan Tomás, Javi Cavallé), "WhatsApp", "One of our group", "When they asked" and, once it is on the list, "When it reached the list". While it is new, an intention goes in "Especially"; to take it out sooner (for instance, after an operation that is already over), set "When it reached the list" to an earlier day. It cannot be after today nor before "When they asked".
 2. **"Who we pray for"**: "For themselves", or the name, how we call them, "What they are to the requester" ("mother of") and "One of our group".
 3. **"What is happening"**: the kind ("A situation", "Something with a date", "A death", "A thanksgiving"), the date and the time, "Remember it every year" for the departed, the "Key dates" (funeral, month's mind Mass, medical appointment…) and "What they told us", which is never published.
-4. **"How it appears in the message"**: the "Summary", a preview of the line, the message ("Daily message" or "Only the monthly list"), the topic (General, Health, Studies, exams and work, Economic or legal problems, Current affairs), the priority ("Urgent: it opens “Especially”" or "Immediate: first of all in “Especially”, before the birthdays") and, folded, "Discretion and names".
+4. **"How it appears in the message"**: the "Summary", a preview of the line, the message ("Daily message" or "Only the monthly list"), the topic (General, Health, Studies, exams and work, Economic or legal problems, Current affairs), the priority ("Urgent: it opens “Especially”" or "Immediate: first of all in “Especially”, before the birthdays"), "Raise it some days" and, folded, "Discretion and names".
 5. **"Follow-up"**: "Look at it again on" (the next review), "Or pray for it only until" (it stops appearing and closes by itself the next day), "Stands in for, while it lasts" and "Pending to ask", with the button to ask by WhatsApp.
+
+**A day that matters.** "Raise it some days" is for a day that matters, such as an operation or an exam: choose urgent or immediate and the days ("from" and "until"; leave "until" empty for a single day). Those days the intention opens "Especially" with that priority, and the day after it goes back by itself to its own, without anyone having to remember.
 
 **Something one-off about someone we already pray for.** If someone already on the list has an operation tomorrow, add a new intention for the operation, with "Or pray for it only until" the day of the operation, and in "Stands in for, while it lasts" search for their usual intention: type part of the name or the summary and choose it from the list (those of the same person come first). While the new one is current, the usual one does not appear in the messages, so they are not named twice; when the new one ends, the usual one comes back by itself. The usual one's screen tells which intention stands in for it now. To undo it, press "Remove" and save.
 

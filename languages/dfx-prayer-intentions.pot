@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: DFX Prayer Intentions – Prayer Requests for Small Groups 1.0.2611270\n"
+"Project-Id-Version: DFX Prayer Intentions – Prayer Requests for Small Groups 1.0.2611291\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dfx-prayer-intentions\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T09:09:27+00:00\n"
+"POT-Creation-Date: 2026-11-30T04:52:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: dfx-prayer-intentions\n"
@@ -693,8 +693,8 @@ msgid "Closed"
 msgstr ""
 
 #: admin/class-admin.php:735
-#: admin/views/intention-edit.php:73
-#: admin/views/intention-edit.php:536
+#: admin/views/intention-edit.php:76
+#: admin/views/intention-edit.php:568
 msgid "Acknowledgement sent"
 msgstr ""
 
@@ -948,7 +948,7 @@ msgid "You are not assigned to any group yet. Ask the site administrator."
 msgstr ""
 
 #: admin/views/groups.php:58
-#: admin/views/intention-edit.php:396
+#: admin/views/intention-edit.php:428
 #: admin/views/intentions.php:42
 #: includes/class-app.php:397
 msgid "Add intention"
@@ -960,7 +960,7 @@ msgstr ""
 
 #: admin/views/groups.php:82
 #: admin/views/groups.php:147
-#: admin/views/intention-edit.php:203
+#: admin/views/intention-edit.php:219
 #: admin/views/settings.php:80
 #: includes/class-app.php:359
 #: includes/class-privacy.php:237
@@ -1092,146 +1092,160 @@ msgstr ""
 msgid "The leaders’ app works on the phone like any other app: the daily message, the intentions, whom to ask and the members, also without connection. Open this address on your phone and install it."
 msgstr ""
 
-#: admin/views/intention-edit.php:61
+#: admin/views/intention-edit.php:64
 msgid "Back to the list"
 msgstr ""
 
-#: admin/views/intention-edit.php:71
+#: admin/views/intention-edit.php:74
 msgid "From the form"
 msgstr ""
 
-#: admin/views/intention-edit.php:71
+#: admin/views/intention-edit.php:74
 msgid "Added by a leader"
 msgstr ""
 
-#: admin/views/intention-edit.php:81
+#: admin/views/intention-edit.php:84
 #: includes/class-app.php:330
 msgid "Gives thanks for:"
 msgstr ""
 
-#: admin/views/intention-edit.php:83
+#: admin/views/intention-edit.php:86
 #: includes/class-app.php:331
 msgid "Its thanksgiving:"
 msgstr ""
 
-#: admin/views/intention-edit.php:106
+#. translators: 1: first day, 2: last day.
+#: admin/views/intention-edit.php:111
+#: includes/class-app.php:409
+#, php-format
+msgid "Priority raised from %1$s to %2$s; the day after, back to its own."
+msgstr ""
+
+#. translators: %s: day.
+#: admin/views/intention-edit.php:114
+#: includes/class-app.php:407
+#, php-format
+msgid "Priority raised on %s; the day after, back to its own."
+msgstr ""
+
+#: admin/views/intention-edit.php:122
 #: includes/class-app.php:339
 msgid "While this one is current, this intention does not appear in the messages:"
 msgstr ""
 
-#: admin/views/intention-edit.php:146
+#: admin/views/intention-edit.php:162
 #: includes/class-app.php:353
 msgid "Who asks"
 msgstr ""
 
-#: admin/views/intention-edit.php:149
+#: admin/views/intention-edit.php:165
 #: admin/views/members.php:31
 #: includes/class-app.php:358
 #: includes/class-discretion.php:39
 msgid "Full name"
 msgstr ""
 
-#: admin/views/intention-edit.php:153
-#: admin/views/intention-edit.php:207
+#: admin/views/intention-edit.php:169
+#: admin/views/intention-edit.php:223
 #: includes/class-app.php:360
 msgid "How we call them"
 msgstr ""
 
-#: admin/views/intention-edit.php:155
+#: admin/views/intention-edit.php:171
 msgid "How the requester is called"
 msgstr ""
 
-#: admin/views/intention-edit.php:156
+#: admin/views/intention-edit.php:172
 #: includes/class-app.php:361
 msgid "A nickname, a compound name or a surname to tell brothers apart: Toni, Juan Tomás, Javi Cavallé. Empty: the first word, as shown in grey."
 msgstr ""
 
-#: admin/views/intention-edit.php:160
+#: admin/views/intention-edit.php:176
 #: includes/class-app.php:362
 msgid "WhatsApp"
 msgstr ""
 
-#: admin/views/intention-edit.php:162
+#: admin/views/intention-edit.php:178
 msgid "Phone of the requester"
 msgstr ""
 
-#: admin/views/intention-edit.php:163
+#: admin/views/intention-edit.php:179
 #: includes/class-app.php:363
 msgid "To ask them how it goes."
 msgstr ""
 
-#: admin/views/intention-edit.php:167
-#: admin/views/intention-edit.php:168
-#: admin/views/intention-edit.php:220
-#: admin/views/intention-edit.php:221
+#: admin/views/intention-edit.php:183
+#: admin/views/intention-edit.php:184
+#: admin/views/intention-edit.php:236
+#: admin/views/intention-edit.php:237
 #: includes/class-app.php:364
 msgid "One of our group"
 msgstr ""
 
-#: admin/views/intention-edit.php:168
+#: admin/views/intention-edit.php:184
 msgid "The requester is a member of the group"
 msgstr ""
 
-#: admin/views/intention-edit.php:172
+#: admin/views/intention-edit.php:188
 #: includes/class-app.php:365
 msgid "Contact left in the form:"
 msgstr ""
 
-#: admin/views/intention-edit.php:177
+#: admin/views/intention-edit.php:193
 #: includes/class-app.php:366
 msgid "When they asked"
 msgstr ""
 
-#: admin/views/intention-edit.php:180
+#: admin/views/intention-edit.php:196
 #: includes/class-app.php:367
 msgid "Empty: today."
 msgstr ""
 
-#: admin/views/intention-edit.php:185
+#: admin/views/intention-edit.php:201
 #: includes/class-app.php:368
 msgid "When it reached the list"
 msgstr ""
 
-#: admin/views/intention-edit.php:188
+#: admin/views/intention-edit.php:204
 #: includes/class-app.php:369
 msgid "While it is new, it goes in “Especially”. Move this day back to take it out sooner."
 msgstr ""
 
-#: admin/views/intention-edit.php:196
+#: admin/views/intention-edit.php:212
 #: includes/class-app.php:354
 msgid "Who we pray for"
 msgstr ""
 
-#: admin/views/intention-edit.php:199
-#: admin/views/intention-edit.php:200
+#: admin/views/intention-edit.php:215
+#: admin/views/intention-edit.php:216
 #: includes/class-app.php:370
 msgid "For themselves"
 msgstr ""
 
-#: admin/views/intention-edit.php:209
+#: admin/views/intention-edit.php:225
 msgid "How the beneficiary is called"
 msgstr ""
 
-#: admin/views/intention-edit.php:213
+#: admin/views/intention-edit.php:229
 #: includes/class-app.php:372
 msgid "What they are to the requester"
 msgstr ""
 
-#: admin/views/intention-edit.php:216
+#: admin/views/intention-edit.php:232
 #: includes/class-app.php:375
 msgid "“mother of”, “friend of”… It goes before the requester’s name: “Carmen, mother of Luis”."
 msgstr ""
 
-#: admin/views/intention-edit.php:221
+#: admin/views/intention-edit.php:237
 msgid "The beneficiary is a member of the group"
 msgstr ""
 
-#: admin/views/intention-edit.php:227
+#: admin/views/intention-edit.php:243
 #: includes/class-app.php:355
 msgid "What is happening"
 msgstr ""
 
-#: admin/views/intention-edit.php:230
+#: admin/views/intention-edit.php:246
 #: admin/views/intentions.php:53
 #: admin/views/intentions.php:76
 #: admin/views/partials/intention-facts.php:28
@@ -1239,13 +1253,13 @@ msgstr ""
 msgid "Kind"
 msgstr ""
 
-#: admin/views/intention-edit.php:237
+#: admin/views/intention-edit.php:253
 #: includes/class-app.php:376
 msgid "An operation, an exam, a retreat…"
 msgstr ""
 
-#: admin/views/intention-edit.php:241
-#: admin/views/intention-edit.php:269
+#: admin/views/intention-edit.php:257
+#: admin/views/intention-edit.php:285
 #: admin/views/intentions.php:77
 #: includes/class-app.php:377
 #: includes/class-privacy.php:212
@@ -1253,327 +1267,349 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: admin/views/intention-edit.php:241
+#: admin/views/intention-edit.php:257
 #: admin/views/members.php:54
 #: includes/class-app.php:378
 msgid "Date of death"
 msgstr ""
 
-#: admin/views/intention-edit.php:245
-#: admin/views/intention-edit.php:270
-#: includes/class-app.php:422
+#: admin/views/intention-edit.php:261
+#: admin/views/intention-edit.php:286
+#: includes/class-app.php:431
 msgid "Time"
 msgstr ""
 
-#: admin/views/intention-edit.php:249
+#: admin/views/intention-edit.php:265
 msgid "Anniversary"
 msgstr ""
 
-#: admin/views/intention-edit.php:250
+#: admin/views/intention-edit.php:266
 #: includes/class-app.php:379
 msgid "Remember it every year"
 msgstr ""
 
-#: admin/views/intention-edit.php:253
+#: admin/views/intention-edit.php:269
 #: includes/class-privacy.php:213
 msgid "Key dates"
 msgstr ""
 
-#: admin/views/intention-edit.php:271
+#: admin/views/intention-edit.php:287
 msgid "Funeral, month’s mind Mass, appointment…"
 msgstr ""
 
-#: admin/views/intention-edit.php:271
+#: admin/views/intention-edit.php:287
 msgid "Label"
 msgstr ""
 
-#: admin/views/intention-edit.php:275
+#: admin/views/intention-edit.php:291
 msgid "Add another date"
 msgstr ""
 
-#: admin/views/intention-edit.php:279
+#: admin/views/intention-edit.php:295
 #: includes/class-app.php:380
 msgid "What they told us"
 msgstr ""
 
-#: admin/views/intention-edit.php:281
+#: admin/views/intention-edit.php:297
 #: includes/class-app.php:395
 msgid "Never published. Only leaders read it."
 msgstr ""
 
-#: admin/views/intention-edit.php:287
+#: admin/views/intention-edit.php:303
 #: includes/class-app.php:356
 msgid "How it appears in the message"
 msgstr ""
 
-#: admin/views/intention-edit.php:290
+#: admin/views/intention-edit.php:306
 #: includes/class-app.php:350
 #: includes/class-privacy.php:215
 msgid "Summary"
 msgstr ""
 
-#: admin/views/intention-edit.php:293
+#: admin/views/intention-edit.php:309
 #: includes/class-app.php:351
 msgid "What follows the name in the message."
 msgstr ""
 
-#: admin/views/intention-edit.php:298
+#: admin/views/intention-edit.php:314
 msgid "How it appears"
 msgstr ""
 
-#: admin/views/intention-edit.php:303
+#: admin/views/intention-edit.php:319
 msgid "Message"
 msgstr ""
 
-#: admin/views/intention-edit.php:310
-#: includes/class-app.php:417
+#: admin/views/intention-edit.php:326
+#: includes/class-app.php:426
 msgid "Topic"
 msgstr ""
 
-#: admin/views/intention-edit.php:315
+#: admin/views/intention-edit.php:331
 msgid "The monthly list, read at the monthly adoration, has every intention by topic; the daily message leaves out those kept for the monthly one."
 msgstr ""
 
-#: admin/views/intention-edit.php:319
+#: admin/views/intention-edit.php:335
 #: admin/views/intentions.php:59
 #: admin/views/moderation.php:51
 #: includes/class-app.php:343
 msgid "Priority"
 msgstr ""
 
-#: admin/views/intention-edit.php:330
+#: admin/views/intention-edit.php:345
+#: includes/class-app.php:402
+msgid "Raise it some days"
+msgstr ""
+
+#: admin/views/intention-edit.php:348
+#: includes/class-app.php:403
+msgid "No"
+msgstr ""
+
+#: admin/views/intention-edit.php:353
+msgid "from"
+msgstr ""
+
+#: admin/views/intention-edit.php:355
+msgid "until"
+msgstr ""
+
+#: admin/views/intention-edit.php:357
+msgid "For a day that matters (an operation, an exam): those days it opens “Especially” with that priority, and the day after it goes back by itself to its own. Leave “until” empty for a single day."
+msgstr ""
+
+#: admin/views/intention-edit.php:362
 #: includes/class-app.php:381
 msgid "Discretion and names"
 msgstr ""
 
-#: admin/views/intention-edit.php:333
+#: admin/views/intention-edit.php:365
 #: admin/views/moderation.php:43
 #: admin/views/partials/intention-facts.php:35
-#: includes/class-app.php:423
+#: includes/class-app.php:432
 #: includes/class-privacy.php:216
 msgid "Discretion"
 msgstr ""
 
-#: admin/views/intention-edit.php:341
+#: admin/views/intention-edit.php:373
 msgid "It can be made stricter than the requester chose, never more open."
 msgstr ""
 
-#: admin/views/intention-edit.php:346
+#: admin/views/intention-edit.php:378
 msgid "Description instead of the name"
 msgstr ""
 
-#: admin/views/intention-edit.php:348
+#: admin/views/intention-edit.php:380
 msgid "Requester, as described"
 msgstr ""
 
-#: admin/views/intention-edit.php:348
-#: includes/class-app.php:419
+#: admin/views/intention-edit.php:380
+#: includes/class-app.php:428
 msgid "Description of the requester instead of the name"
 msgstr ""
 
-#: admin/views/intention-edit.php:349
+#: admin/views/intention-edit.php:381
 msgid "Beneficiary, as described"
 msgstr ""
 
-#: admin/views/intention-edit.php:349
-#: includes/class-app.php:420
+#: admin/views/intention-edit.php:381
+#: includes/class-app.php:429
 msgid "Description of the beneficiary instead of the name"
 msgstr ""
 
-#: admin/views/intention-edit.php:350
+#: admin/views/intention-edit.php:382
 msgid "Only for discreet cases: it replaces the whole description of the person and nothing is added to it, not even the prefix. Example: “Bro. John’s daughter”. It cannot reveal more than the discretion level allows."
 msgstr ""
 
-#: admin/views/intention-edit.php:358
+#: admin/views/intention-edit.php:390
 #: includes/class-app.php:357
 msgid "Follow-up"
 msgstr ""
 
-#: admin/views/intention-edit.php:362
+#: admin/views/intention-edit.php:394
 #: includes/class-app.php:382
 msgid "Look at it again on"
 msgstr ""
 
-#: admin/views/intention-edit.php:367
+#: admin/views/intention-edit.php:399
 #: includes/class-app.php:383
 msgid "Or pray for it only until"
 msgstr ""
 
-#: admin/views/intention-edit.php:370
+#: admin/views/intention-edit.php:402
 #: includes/class-app.php:400
 msgid "The day after, it leaves the messages and closes by itself."
 msgstr ""
 
-#: admin/views/intention-edit.php:374
+#: admin/views/intention-edit.php:406
 #: includes/class-app.php:336
 msgid "Stands in for, while it lasts"
 msgstr ""
 
-#: admin/views/intention-edit.php:377
+#: admin/views/intention-edit.php:409
 msgid "None"
 msgstr ""
 
-#: admin/views/intention-edit.php:382
+#: admin/views/intention-edit.php:414
 #: includes/class-app.php:337
 msgid "For something one-off (an operation, a trip) about someone we already pray for: while this one is current, the one you choose leaves the messages, and it comes back by itself when this one ends."
 msgstr ""
 
-#: admin/views/intention-edit.php:386
-#: admin/views/intention-edit.php:388
-#: includes/class-app.php:414
+#: admin/views/intention-edit.php:418
+#: admin/views/intention-edit.php:420
+#: includes/class-app.php:423
 msgid "Pending to ask"
 msgstr ""
 
-#: admin/views/intention-edit.php:390
-#: includes/class-app.php:410
+#: admin/views/intention-edit.php:422
+#: includes/class-app.php:419
 msgid "Ask by WhatsApp how it goes"
 msgstr ""
 
-#: admin/views/intention-edit.php:396
-#: includes/class-app.php:418
+#: admin/views/intention-edit.php:428
+#: includes/class-app.php:427
 msgid "Save changes"
 msgstr ""
 
-#: admin/views/intention-edit.php:400
+#: admin/views/intention-edit.php:432
 #: includes/class-app.php:320
 #: includes/class-privacy.php:219
 msgid "Updates"
 msgstr ""
 
-#: admin/views/intention-edit.php:402
+#: admin/views/intention-edit.php:434
 #: includes/class-app.php:321
 msgid "New update"
 msgstr ""
 
-#: admin/views/intention-edit.php:402
+#: admin/views/intention-edit.php:434
 msgid "The operation went well, still in hospital…"
 msgstr ""
 
-#: admin/views/intention-edit.php:403
+#: admin/views/intention-edit.php:435
 #: includes/class-app.php:323
 msgid "Show as news in the daily digest"
 msgstr ""
 
-#: admin/views/intention-edit.php:404
+#: admin/views/intention-edit.php:436
 #: includes/class-app.php:322
 msgid "Add update"
 msgstr ""
 
-#: admin/views/intention-edit.php:409
+#: admin/views/intention-edit.php:441
 msgid "news"
 msgstr ""
 
-#: admin/views/intention-edit.php:415
+#: admin/views/intention-edit.php:447
 msgid "Internal comments"
 msgstr ""
 
-#: admin/views/intention-edit.php:416
+#: admin/views/intention-edit.php:448
 msgid "Only leaders see these. They never appear in the index or the shareable digest."
 msgstr ""
 
-#: admin/views/intention-edit.php:419
+#: admin/views/intention-edit.php:451
 msgid "New comment"
 msgstr ""
 
-#: admin/views/intention-edit.php:420
 #: admin/views/intention-edit.php:452
+#: admin/views/intention-edit.php:484
 msgid "Type"
 msgstr ""
 
-#: admin/views/intention-edit.php:421
 #: admin/views/intention-edit.php:453
+#: admin/views/intention-edit.php:485
 msgid "— Type —"
 msgstr ""
 
-#: admin/views/intention-edit.php:426
+#: admin/views/intention-edit.php:458
 msgid "Add comment"
 msgstr ""
 
 #. translators: 1: user, 2: date.
-#: admin/views/intention-edit.php:439
+#: admin/views/intention-edit.php:471
 #, php-format
 msgid "edited by %1$s on %2$s"
 msgstr ""
 
-#: admin/views/intention-edit.php:449
+#: admin/views/intention-edit.php:481
 #: admin/views/members.php:103
-#: includes/class-app.php:405
+#: includes/class-app.php:414
 msgid "Edit"
 msgstr ""
 
-#: admin/views/intention-edit.php:451
+#: admin/views/intention-edit.php:483
 msgid "Comment"
 msgstr ""
 
-#: admin/views/intention-edit.php:458
+#: admin/views/intention-edit.php:490
 #: admin/views/members.php:106
 #: includes/class-app.php:318
 msgid "Save"
 msgstr ""
 
-#: admin/views/intention-edit.php:471
+#: admin/views/intention-edit.php:503
 msgid "Turn into an update"
 msgstr ""
 
-#: admin/views/intention-edit.php:474
+#: admin/views/intention-edit.php:506
 #: admin/views/members.php:109
 msgid "Delete"
 msgstr ""
 
-#: admin/views/intention-edit.php:481
+#: admin/views/intention-edit.php:513
 msgid "History"
 msgstr ""
 
-#: admin/views/intention-edit.php:489
-#: admin/views/intention-edit.php:501
+#: admin/views/intention-edit.php:521
+#: admin/views/intention-edit.php:533
 msgid "Quick actions"
 msgstr ""
 
-#: admin/views/intention-edit.php:491
+#: admin/views/intention-edit.php:523
 #: includes/class-app.php:332
 msgid "Reopen"
 msgstr ""
 
-#: admin/views/intention-edit.php:492
+#: admin/views/intention-edit.php:524
 msgid "If it was closed by mistake: it becomes active again and keeps its history."
 msgstr ""
 
-#: admin/views/intention-edit.php:505
+#: admin/views/intention-edit.php:537
 #: includes/class-app.php:335
 msgid "Mark as immediate priority"
 msgstr ""
 
-#: admin/views/intention-edit.php:506
+#: admin/views/intention-edit.php:538
 #: includes/class-app.php:333
 msgid "Mark as high priority"
 msgstr ""
 
-#: admin/views/intention-edit.php:507
+#: admin/views/intention-edit.php:539
 #: includes/class-app.php:334
 msgid "Back to normal priority"
 msgstr ""
 
-#: admin/views/intention-edit.php:525
+#: admin/views/intention-edit.php:557
 #: admin/views/reviews.php:44
 #: includes/class-app.php:324
 msgid "Still current"
 msgstr ""
 
-#: admin/views/intention-edit.php:530
+#: admin/views/intention-edit.php:562
 #: includes/class-app.php:344
 msgid "Postpone review to"
 msgstr ""
 
-#: admin/views/intention-edit.php:531
+#: admin/views/intention-edit.php:563
 #: includes/class-app.php:345
 msgid "Postpone"
 msgstr ""
 
-#: admin/views/intention-edit.php:542
+#: admin/views/intention-edit.php:574
 msgid "Move to"
 msgstr ""
 
-#: admin/views/intention-edit.php:549
+#: admin/views/intention-edit.php:581
 msgid "Move"
 msgstr ""
 
@@ -1607,11 +1643,12 @@ msgstr ""
 
 #: admin/views/intentions.php:63
 #: admin/views/moderation.php:53
-#: includes/class-intentions.php:111
+#: includes/class-intentions.php:114
 msgid "Normal"
 msgstr ""
 
 #: admin/views/intentions.php:65
+#: includes/class-app.php:404
 msgid "From"
 msgstr ""
 
@@ -2183,55 +2220,63 @@ msgctxt "followed by the last day an intention is prayed for"
 msgid "Until"
 msgstr ""
 
-#: includes/class-app.php:402
-msgid "To install it, use “Add to home screen” in your browser’s menu."
+#: includes/class-app.php:405
+msgid "Until (empty: a single day)"
 msgstr ""
 
-#: includes/class-app.php:403
-msgid "You do not lead any group yet."
-msgstr ""
-
-#: includes/class-app.php:404
-msgid "Discard this request?"
-msgstr ""
-
-#: includes/class-app.php:406
-msgid "Added on"
-msgstr ""
-
-#: includes/class-app.php:407
-msgid "Asked by"
-msgstr ""
-
-#: includes/class-app.php:408
-msgid "Daily"
-msgstr ""
-
-#: includes/class-app.php:409
-msgid "Monthly list"
+#: includes/class-app.php:410
+msgid "Those days it opens “Especially”, and the day after it goes back by itself to its own priority."
 msgstr ""
 
 #: includes/class-app.php:411
-msgid "To ask"
+msgid "To install it, use “Add to home screen” in your browser’s menu."
 msgstr ""
 
 #: includes/class-app.php:412
-msgid "Pending to ask how they go"
+msgid "You do not lead any group yet."
 msgstr ""
 
 #: includes/class-app.php:413
-msgid "Those you marked to ask about, and those whose review date has come. Adding an update or closing one takes it off the list."
+msgid "Discard this request?"
 msgstr ""
 
 #: includes/class-app.php:415
-msgid "Ask about all of them by WhatsApp"
+msgid "Added on"
 msgstr ""
 
 #: includes/class-app.php:416
-msgid "No phone yet: add it when editing one of them."
+msgid "Asked by"
+msgstr ""
+
+#: includes/class-app.php:417
+msgid "Daily"
+msgstr ""
+
+#: includes/class-app.php:418
+msgid "Monthly list"
+msgstr ""
+
+#: includes/class-app.php:420
+msgid "To ask"
 msgstr ""
 
 #: includes/class-app.php:421
+msgid "Pending to ask how they go"
+msgstr ""
+
+#: includes/class-app.php:422
+msgid "Those you marked to ask about, and those whose review date has come. Adding an update or closing one takes it off the list."
+msgstr ""
+
+#: includes/class-app.php:424
+msgid "Ask about all of them by WhatsApp"
+msgstr ""
+
+#: includes/class-app.php:425
+msgid "No phone yet: add it when editing one of them."
+msgstr ""
+
+#: includes/class-app.php:430
 msgid "Only for discreet cases: “Bro. John’s daughter”. Nothing is added to it."
 msgstr ""
 
@@ -2274,7 +2319,7 @@ msgid "The comment is empty."
 msgstr ""
 
 #: includes/class-comments.php:53
-#: includes/class-intentions.php:1456
+#: includes/class-intentions.php:1533
 #: includes/class-updates.php:38
 msgid "The intention does not exist."
 msgstr ""
@@ -2349,7 +2394,7 @@ msgid "Anonymous"
 msgstr ""
 
 #: includes/class-discretion.php:73
-#: includes/class-intentions.php:1060
+#: includes/class-intentions.php:1128
 msgid "Unknown discretion level."
 msgstr ""
 
@@ -2587,7 +2632,7 @@ msgid "Studies, exams and job interviews"
 msgstr ""
 
 #: includes/class-index-composer.php:530
-#: includes/class-intentions.php:92
+#: includes/class-intentions.php:95
 msgid "Economic or legal problems"
 msgstr ""
 
@@ -2595,141 +2640,145 @@ msgstr ""
 msgid "Other intentions"
 msgstr ""
 
-#: includes/class-intentions.php:77
+#: includes/class-intentions.php:80
 msgid "Daily message"
 msgstr ""
 
-#: includes/class-intentions.php:78
+#: includes/class-intentions.php:81
 msgid "Only the monthly list"
 msgstr ""
 
-#: includes/class-intentions.php:89
+#: includes/class-intentions.php:92
 msgid "General"
 msgstr ""
 
-#: includes/class-intentions.php:90
+#: includes/class-intentions.php:93
 msgid "Health (one line in the daily message)"
 msgstr ""
 
-#: includes/class-intentions.php:91
+#: includes/class-intentions.php:94
 msgid "Studies, exams and work"
 msgstr ""
 
-#: includes/class-intentions.php:93
+#: includes/class-intentions.php:96
 msgid "Current affairs"
 msgstr ""
 
-#: includes/class-intentions.php:112
+#: includes/class-intentions.php:115
 msgid "Urgent: it opens “Especially”"
 msgstr ""
 
-#: includes/class-intentions.php:113
+#: includes/class-intentions.php:116
 msgid "Immediate: first of all in “Especially”, before the birthdays"
 msgstr ""
 
-#: includes/class-intentions.php:427
+#: includes/class-intentions.php:430
 msgid "Only intentions of the same group can be merged."
 msgstr ""
 
 #. translators: 1: requester name and contact, 2: request text.
-#: includes/class-intentions.php:442
+#: includes/class-intentions.php:445
 #, php-format
 msgid ""
 "Merged duplicate request from %1$s:\n"
 "%2$s"
 msgstr ""
 
-#: includes/class-intentions.php:590
+#: includes/class-intentions.php:593
 msgid "Choose why the intention is being closed."
 msgstr ""
 
-#: includes/class-intentions.php:638
+#: includes/class-intentions.php:641
 msgid "This intention cannot become a thanksgiving."
 msgstr ""
 
-#: includes/class-intentions.php:698
-#: includes/class-intentions.php:1125
+#: includes/class-intentions.php:701
+#: includes/class-intentions.php:1193
 msgid "Unknown priority."
 msgstr ""
 
-#: includes/class-intentions.php:713
+#: includes/class-intentions.php:716
 msgid "Choose a future date."
 msgstr ""
 
-#: includes/class-intentions.php:736
+#: includes/class-intentions.php:739
 msgid "Acknowledgement sent to the requester."
 msgstr ""
 
-#: includes/class-intentions.php:763
+#: includes/class-intentions.php:766
 msgid "You can only move intentions between groups you lead."
 msgstr ""
 
-#: includes/class-intentions.php:1036
+#: includes/class-intentions.php:897
+msgid "To raise the priority for some days, choose high or immediate and the first day, and a last day not before it."
+msgstr ""
+
+#: includes/class-intentions.php:1094
 #: includes/class-members.php:310
 msgid "The phone number is not valid."
 msgstr ""
 
-#: includes/class-intentions.php:1078
+#: includes/class-intentions.php:1146
 msgid "Please tell us your name."
 msgstr ""
 
-#: includes/class-intentions.php:1082
+#: includes/class-intentions.php:1150
 msgid "Please tell us who we should pray for."
 msgstr ""
 
-#: includes/class-intentions.php:1086
+#: includes/class-intentions.php:1154
 msgid "Please write your intention."
 msgstr ""
 
-#: includes/class-intentions.php:1090
+#: includes/class-intentions.php:1158
 msgid "Please choose the kind of intention."
 msgstr ""
 
-#: includes/class-intentions.php:1094
+#: includes/class-intentions.php:1162
 msgid "Please tell us the date."
 msgstr ""
 
-#: includes/class-intentions.php:1098
-#: includes/class-intentions.php:1137
-#: includes/class-intentions.php:1142
+#: includes/class-intentions.php:1166
+#: includes/class-intentions.php:1211
+#: includes/class-intentions.php:1216
 msgid "The date is not valid."
 msgstr ""
 
-#: includes/class-intentions.php:1107
+#: includes/class-intentions.php:1175
 msgid "The time is not valid."
 msgstr ""
 
 #. translators: %d: maximum number of characters.
-#: includes/class-intentions.php:1120
+#: includes/class-intentions.php:1188
 #, php-format
 msgid "The summary cannot be longer than %d characters."
 msgstr ""
 
-#: includes/class-intentions.php:1129
+#: includes/class-intentions.php:1203
 msgid "Choose whether it goes in the daily or the monthly message."
 msgstr ""
 
-#: includes/class-intentions.php:1133
+#: includes/class-intentions.php:1207
 msgid "Unknown topic."
 msgstr ""
 
-#: includes/class-intentions.php:1254
+#: includes/class-intentions.php:1328
 msgid "The date of the request must be a valid day, today or earlier."
 msgstr ""
 
-#: includes/class-intentions.php:1284
+#: includes/class-intentions.php:1358
 msgid "The day it reached the list must be a valid day, not after today nor before the day it was asked for."
 msgstr ""
 
-#: includes/class-intentions.php:1446
+#: includes/class-intentions.php:1523
 msgid "It can only stand in for another intention of the same group."
 msgstr ""
 
-#: includes/class-intentions.php:1463
+#: includes/class-intentions.php:1540
 msgid "That change is not possible in the intention’s current state."
 msgstr ""
 
-#: includes/class-intentions.php:1470
+#: includes/class-intentions.php:1547
 msgid "Write the summary for the index before activating the intention."
 msgstr ""
 
@@ -3010,7 +3059,7 @@ msgstr ""
 msgid "Prayer alert"
 msgstr ""
 
-#: includes/class-plugin.php:61
+#: includes/class-plugin.php:62
 msgid "Every five minutes"
 msgstr ""
 

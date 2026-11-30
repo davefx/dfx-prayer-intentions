@@ -399,6 +399,15 @@ JS;
 			'nextReview'              => __( 'Next review', 'dfx-prayer-intentions' ),
 			'endsOnHelp'              => __( 'The day after, it leaves the messages and closes by itself.', 'dfx-prayer-intentions' ),
 			'until'                   => _x( 'Until', 'followed by the last day an intention is prayed for', 'dfx-prayer-intentions' ),
+			'raiseSomeDays'           => __( 'Raise it some days', 'dfx-prayer-intentions' ),
+			'no'                      => __( 'No', 'dfx-prayer-intentions' ),
+			'from'                    => __( 'From', 'dfx-prayer-intentions' ),
+			'raisedUntil'             => __( 'Until (empty: a single day)', 'dfx-prayer-intentions' ),
+			/* translators: %s: day. */
+			'raisedDay'               => __( 'Priority raised on %s; the day after, back to its own.', 'dfx-prayer-intentions' ),
+			/* translators: 1: first day, 2: last day. */
+			'raisedDays'              => __( 'Priority raised from %1$s to %2$s; the day after, back to its own.', 'dfx-prayer-intentions' ),
+			'raisedHelp'              => __( 'Those days it opens “Especially”, and the day after it goes back by itself to its own priority.', 'dfx-prayer-intentions' ),
 			'installHint'             => __( 'To install it, use “Add to home screen” in your browser’s menu.', 'dfx-prayer-intentions' ),
 			'noGroups'                => __( 'You do not lead any group yet.', 'dfx-prayer-intentions' ),
 			'discardConfirm'          => __( 'Discard this request?', 'dfx-prayer-intentions' ),

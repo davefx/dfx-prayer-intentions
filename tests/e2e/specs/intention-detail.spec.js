@@ -325,3 +325,27 @@ test( 'a one-off intention stands in for the usual one while it lasts, found wit
 	await expect( page.locator( '.notice-success' ) ).toBeVisible();
 	await expect( page.locator( '.dfxpray-replaces-chosen' ) ).toBeHidden();
 } );
+
+test( 'the priority can be raised for some days, and it opens Especially those days', async ( { page } ) => {
+	php( `DFXPRAY_Settings::get_instance()->save_group( ${ group.id }, array( 'index_layout' => 'proposals' ) ); echo 1;` );
+	const id = createIntention( group.id, { beneficiary_name: 'Beatriz', relationship: '', summary: 'trasplante de riñón', topic: 'health' } );
+	const before = php( "echo wp_json_encode( DFXPRAY_Clock::get_instance()->local( DFXPRAY_Clock::get_instance()->today() )->modify( '-10 days' )->format( 'Y-m-d' ) );" );
+	php( `DFXPRAY_Intentions::get_instance()->update( ${ id }, array( 'asked_on' => '${ before }', 'listed_on' => '${ before }' ) ); echo 1;` );
+	const today = php( 'echo wp_json_encode( DFXPRAY_Clock::get_instance()->today() );' );
+	await login( page, 'leader1' );
+
+	await page.goto( groupUrl( group.id, 'digest' ) );
+	await expect( page.locator( '#dfxpray-digest-shareable' ) ).not.toHaveValue( /Especially/ );
+
+	await page.goto( groupUrl( group.id, 'intentions', { view: 'edit', id } ) );
+	await page.getByLabel( 'Raise it some days' ).selectOption( 'high' );
+	await page.getByLabel( 'from', { exact: true } ).fill( today );
+	await page.getByRole( 'button', { name: 'Save changes' } ).click();
+	await expect( page.locator( '.notice-success' ) ).toContainText( 'Intention saved.' );
+	await expect( page.locator( '.dfxpray-raised-note' ) ).toContainText( 'Priority raised on' );
+	await expect( page.getByLabel( 'until', { exact: true } ) ).toHaveValue( today );
+	await expect( page.getByLabel( 'Priority', { exact: true } ) ).toHaveValue( 'normal' );
+
+	await page.goto( groupUrl( group.id, 'digest' ) );
+	await expect( page.locator( '#dfxpray-digest-shareable' ) ).toHaveValue( /\*Especially\*\n• Beatriz: trasplante de riñón/ );
+} );

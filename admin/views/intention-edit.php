@@ -48,6 +48,9 @@ $dfxpray_v      = $dfxpray_intention ?? array(
 	'next_review'              => null,
 	'ends_on'                  => null,
 	'replaces_id'              => null,
+	'raised_priority'          => null,
+	'raised_from'              => null,
+	'raised_until'             => null,
 	'scope'                    => 'daily',
 	'topic'                    => '',
 	'requester_phone'          => '',
@@ -98,6 +101,19 @@ $dfxpray_others = array_diff( $dfxpray_perms->group_ids_for_user(), array( $dfxp
 				<p class="dfxpray-linked">
 					<?php echo esc_html( $dfxpray_link ); ?>
 					<a href="<?php echo esc_url( $dfxpray_link_url ); ?>"><?php echo esc_html( DFXPRAY_Formatter::get_instance()->line( $dfxpray_linked ) ); ?></a>
+				</p>
+			<?php endif; ?>
+			<?php if ( $dfxpray_intention['raised_priority'] && $dfxpray_intention['raised_from'] ) : ?>
+				<p class="dfxpray-raised-note">
+					<?php
+					if ( $dfxpray_intention['raised_until'] && $dfxpray_intention['raised_until'] !== $dfxpray_intention['raised_from'] ) {
+						/* translators: 1: first day, 2: last day. */
+						echo esc_html( sprintf( __( 'Priority raised from %1$s to %2$s; the day after, back to its own.', 'dfx-prayer-intentions' ), wp_date( get_option( 'date_format' ), strtotime( $dfxpray_intention['raised_from'] . ' 12:00' ) ), wp_date( get_option( 'date_format' ), strtotime( $dfxpray_intention['raised_until'] . ' 12:00' ) ) ) );
+					} else {
+						/* translators: %s: day. */
+						echo esc_html( sprintf( __( 'Priority raised on %s; the day after, back to its own.', 'dfx-prayer-intentions' ), wp_date( get_option( 'date_format' ), strtotime( $dfxpray_intention['raised_from'] . ' 12:00' ) ) ) );
+					}
+					?>
 				</p>
 			<?php endif; ?>
 			<?php $dfxpray_replaced_by = DFXPRAY_Intentions::get_instance()->replaced_by( $id ); ?>
@@ -323,6 +339,22 @@ $dfxpray_others = array_diff( $dfxpray_perms->group_ids_for_user(), array( $dfxp
 									<option value="<?php echo esc_attr( $dfxpray_key ); ?>" <?php selected( $dfxpray_v['priority'], $dfxpray_key ); ?>><?php echo esc_html( $dfxpray_label ); ?></option>
 								<?php endforeach; ?>
 							</select>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="dfxpray-raised-priority"><?php esc_html_e( 'Raise it some days', 'dfx-prayer-intentions' ); ?></label></th>
+						<td class="dfxpray-raised">
+							<select id="dfxpray-raised-priority" name="intention[raised_priority]">
+								<option value=""><?php esc_html_e( 'No', 'dfx-prayer-intentions' ); ?></option>
+								<?php foreach ( array_slice( DFXPRAY_Intentions::get_instance()->priority_labels(), 1, null, true ) as $dfxpray_key => $dfxpray_label ) : ?>
+									<option value="<?php echo esc_attr( $dfxpray_key ); ?>" <?php selected( (string) $dfxpray_v['raised_priority'], $dfxpray_key ); ?>><?php echo esc_html( $dfxpray_label ); ?></option>
+								<?php endforeach; ?>
+							</select>
+							<label for="dfxpray-raised-from"><?php esc_html_e( 'from', 'dfx-prayer-intentions' ); ?></label>
+							<input type="date" id="dfxpray-raised-from" name="intention[raised_from]" value="<?php echo esc_attr( (string) $dfxpray_v['raised_from'] ); ?>">
+							<label for="dfxpray-raised-until"><?php esc_html_e( 'until', 'dfx-prayer-intentions' ); ?></label>
+							<input type="date" id="dfxpray-raised-until" name="intention[raised_until]" value="<?php echo esc_attr( (string) $dfxpray_v['raised_until'] ); ?>">
+							<p class="description"><?php esc_html_e( 'For a day that matters (an operation, an exam): those days it opens “Especially” with that priority, and the day after it goes back by itself to its own. Leave “until” empty for a single day.', 'dfx-prayer-intentions' ); ?></p>
 						</td>
 					</tr>
 				</table>

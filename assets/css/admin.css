@@ -435,3 +435,12 @@
 	margin: 0 0 8px 1.5em;
 	list-style: disc;
 }
+
+/* Priority raised for some days. */
+.dfxpray-raised label {
+	margin: 0 4px 0 8px;
+}
+
+.dfxpray-raised-note {
+	font-weight: 600;
+}

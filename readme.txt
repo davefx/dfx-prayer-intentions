@@ -4,7 +4,7 @@ Tags: prayer, church, parish, prayer requests, whatsapp
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.0.2611291
+Stable tag: 1.0.2611300
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -85,6 +85,9 @@ Each request carries an `X-DFXPray-Signature` header: `sha256=` followed by the 
 4. The monthly digest.
 
 == Changelog ==
+
+= 1.0.2611300 =
+* An intention's priority can be raised for some days only (the day of an operation, an exam): those days it opens "Especially", as urgent or immediate, and the day after it goes back by itself to its own priority. In the panel and in the app.
 
 = 1.0.2611291 =
 * The database is brought up to date on every request, not only when someone opens the panel: routines that reach the site through REST or WP-CLI no longer run new code over the old schema after an update.
