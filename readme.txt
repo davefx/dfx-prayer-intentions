@@ -4,7 +4,7 @@ Tags: prayer, church, parish, prayer requests, whatsapp
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.0.2611300
+Stable tag: 1.0.2612040
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -85,6 +85,9 @@ Each request carries an `X-DFXPray-Signature` header: `sha256=` followed by the 
 4. The monthly digest.
 
 == Changelog ==
+
+= 1.0.2612040 =
+* When someone we were praying for dies and their intention is turned into a departed one, the death is news: the next morning it opens "Especially", and then it goes to the departed.
 
 = 1.0.2611300 =
 * An intention's priority can be raised for some days only (the day of an operation, an exam): those days it opens "Especially", as urgent or immediate, and the day after it goes back by itself to its own priority. In the panel and in the app.

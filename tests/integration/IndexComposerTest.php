@@ -643,6 +643,52 @@ class IndexComposerTest extends DFXPRAY_Test_Case {
 	}
 
 	/**
+	 * Someone we were praying for dies: a leader turns their intention into
+	 * a departed one, and the death is news the next morning, in
+	 * "Especially", only once, however old the intention; then it goes to
+	 * the departed.
+	 */
+	public function test_an_intention_turned_into_a_death_is_news(): void {
+		DFXPRAY_Settings::get_instance()->save_group(
+			$this->group,
+			array(
+				'index_layout' => 'proposals',
+				'index_header' => '*Daily*',
+				'index_footer' => '',
+			)
+		);
+		$this->freeze_time( '2026-09-01 10:00' );
+		$id = $this->make_active(
+			$this->group,
+			array(
+				'beneficiary_name' => 'Suso',
+				'relationship'     => '',
+				'topic'            => 'health',
+				'summary'          => 'cáncer',
+			)
+		);
+
+		$this->freeze_time( '2026-09-23 23:00' );
+		$this->assertTrue(
+			DFXPRAY_Intentions::get_instance()->update(
+				$id,
+				array(
+					'type'           => 'deceased',
+					'reference_date' => '2026-09-23',
+					'summary'        => 'descanse en paz',
+				)
+			)
+		);
+		$composer = DFXPRAY_Index_Composer::get_instance();
+
+		$this->freeze_time( '2026-09-24 05:00' );
+		$this->assertSame( "*Daily*\n\n*Especially*\n• Suso: descanse en paz († 23/09)", $composer->compose( $this->group ) );
+
+		$this->freeze_time( '2026-09-25 05:00' );
+		$this->assertSame( "*Daily*\n\n*For our departed*\n• Suso: descanse en paz († 23/09)", $composer->compose( $this->group ) );
+	}
+
+	/**
 	 * A leader moves the day an intention reached the list back, and it
 	 * leaves "Especially" for its topic, as if it had arrived then.
 	 */

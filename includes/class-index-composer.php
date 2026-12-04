@@ -203,7 +203,7 @@ final class DFXPRAY_Index_Composer {
 
 	/**
 	 * Lines of the "prayer proposals" layout, the daily message: in
-	 * "Especially", the news (registered, approved, reopened or with a news
+	 * "Especially", the news (registered, approved, reopened, dead or with a news
 	 * update since the day before): the immediate ones (any kind), the departed of the day before and the anniversaries of
 	 * a death, then the birthdays, then the other news and the urgent ones
 	 * (high priority), each block apart; the people whose health we pray for (only their
@@ -220,7 +220,9 @@ final class DFXPRAY_Index_Composer {
 		$revived = $this->revived_since( $group_id, $since );
 		// News from the day it reaches the list: approved, or written down by a leader, however old the request.
 		$arrived = static fn( $i ) => substr( max( (string) $i['created_at'], (string) $i['activated_at'] ), 0, 10 );
-		$is_news = static fn( $i ) => 'thanksgiving' !== $i['type'] && 'immediate' !== $i['priority'] && ( $arrived( $i ) >= $since || isset( $revived[ $i['id'] ] ) );
+		// A death is news from its day too: an old intention turned into a departed one.
+		$died    = static fn( $i ) => 'deceased' === $i['type'] && (string) ( $i['reference_date'] ?? '' ) >= $since;
+		$is_news = static fn( $i ) => 'thanksgiving' !== $i['type'] && 'immediate' !== $i['priority'] && ( $arrived( $i ) >= $since || $died( $i ) || isset( $revived[ $i['id'] ] ) );
 		$news    = $this->sort( array_values( array_filter( $intentions, $is_news ) ) );
 		$buckets = $this->buckets( array_values( array_filter( $intentions, static fn( $i ) => ! $is_news( $i ) ) ), $this->departed_since( 'daily_deceased_days', $group_id ) );
 		// A thanksgiving goes in as many daily messages as the setting says (1, only one),
