@@ -1167,6 +1167,32 @@ class IntentionsTest extends DFXPRAY_Test_Case {
 	}
 
 	/**
+	 * A review postponed to a future date is not due: the counters and the
+	 * list of reviews due leave it out until that day comes.
+	 */
+	public function test_a_postponed_review_is_not_due_until_its_day(): void {
+		$id = $this->make_active(
+			$this->group,
+			array(
+				'type'           => 'event',
+				'reference_date' => '2026-09-01',
+			)
+		);
+		$this->intentions->process_due();
+		$this->assertSame( 'review', $this->intentions->get( $id )['status'] );
+		$this->assertSame( 1, $this->intentions->counts( $this->group )['review'] );
+
+		$this->assertTrue( $this->intentions->postpone( $id, '2026-10-01' ) );
+		$this->assertSame( 'review', $this->intentions->get( $id )['status'] );
+		$this->assertSame( 0, $this->intentions->counts( $this->group )['review'] );
+		$this->assertSame( array(), $this->intentions->query( $this->group, array( 'status' => 'review', 'due' => true ) ) );
+
+		$this->freeze_time( '2026-10-01 05:00' );
+		$this->assertSame( 1, $this->intentions->counts( $this->group )['review'] );
+		$this->assertSame( array( $id ), array_column( $this->intentions->query( $this->group, array( 'status' => 'review', 'due' => true ) ), 'id' ) );
+	}
+
+	/**
 	 * Deleting cascades to updates, comments and log.
 	 */
 	public function test_delete_cascades(): void {

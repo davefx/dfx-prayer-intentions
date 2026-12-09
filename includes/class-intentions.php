@@ -781,6 +781,7 @@ final class DFXPRAY_Intentions {
 	 * @param int   $group_id Group.
 	 * @param array $args     status (string|string[]), type, priority, search, date_from, date_to, limit,
 	 *                        to_ask (only those marked to ask about, or due for review),
+	 *                        due (only those whose review date has come: none, today or before),
 	 *                        urgent_first (urgent ones first; then, as always, the most recent).
 	 * @return array[]
 	 */
@@ -811,7 +812,13 @@ final class DFXPRAY_Intentions {
 		}
 
 		if ( ! empty( $args['to_ask'] ) ) {
-			$where[] = "(to_ask = 1 OR status = 'review')";
+			$where[]  = "(to_ask = 1 OR (status = 'review' AND (next_review IS NULL OR next_review <= %s)))";
+			$values[] = DFXPRAY_Clock::get_instance()->today();
+		}
+
+		if ( ! empty( $args['due'] ) ) {
+			$where[]  = '(next_review IS NULL OR next_review <= %s)';
+			$values[] = DFXPRAY_Clock::get_instance()->today();
 		}
 
 		if ( ! empty( $args['date_from'] ) ) {
@@ -961,10 +968,11 @@ final class DFXPRAY_Intentions {
 			$wpdb->prepare(
 				"SELECT
 					SUM(status = 'pending') AS pending,
-					SUM(status = 'review') AS review,
+					SUM(status = 'review' AND (next_review IS NULL OR next_review <= %s)) AS review,
 					SUM(type = 'event' AND status IN ('active','review') AND reference_date = %s) AS today,
 					SUM(type = 'event' AND status IN ('active','review') AND reference_date = %s) AS tomorrow
 				FROM %i WHERE group_id = %d",
+				$today,
 				$today,
 				$tomorrow,
 				$table,

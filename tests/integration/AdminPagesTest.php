@@ -284,6 +284,23 @@ class AdminPagesTest extends DFXPRAY_Test_Case {
 	}
 
 	/**
+	 * The reviews tab and its counter show only the reviews due: one
+	 * postponed to a future date waits for its day.
+	 */
+	public function test_the_reviews_tab_leaves_out_postponed_reviews(): void {
+		$due       = $this->make_active( $this->mine, array( 'type' => 'event', 'reference_date' => '2026-01-01', 'summary' => 'Due now' ) );
+		$postponed = $this->make_active( $this->mine, array( 'type' => 'event', 'reference_date' => '2026-01-01', 'summary' => 'Postponed' ) );
+		DFXPRAY_Intentions::get_instance()->process_due();
+		$this->assertTrue( DFXPRAY_Intentions::get_instance()->postpone( $postponed, '2026-12-31' ) );
+
+		$tab = $this->tab( 'reviews' );
+		$this->assertStringContainsString( 'Due now', $tab );
+		$this->assertStringNotContainsString( 'Postponed', $tab );
+		$this->assertSame( 1, DFXPRAY_Intentions::get_instance()->counts( $this->mine )['review'] );
+		$this->assertGreaterThan( 0, $due );
+	}
+
+	/**
 	 * The intentions list and the reviews link each intention to its card in
 	 * the group's page, never to a page that no longer exists.
 	 */

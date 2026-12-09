@@ -12,7 +12,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $dfxpray_admin = DFXPRAY_Admin::get_instance();
-$dfxpray_rows  = DFXPRAY_Intentions::get_instance()->query( $group_id, array( 'status' => 'review' ) );
+$dfxpray_rows  = DFXPRAY_Intentions::get_instance()->query(
+	$group_id,
+	array(
+		'status' => 'review',
+		'due'    => true,
+	)
+);
 
 if ( ! $dfxpray_rows ) {
 	echo '<p class="dfxpray-empty">' . esc_html__( 'No reviews due.', 'dfx-prayer-intentions' ) . '</p>';

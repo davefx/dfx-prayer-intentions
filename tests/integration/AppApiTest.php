@@ -298,6 +298,30 @@ class AppApiTest extends DFXPRAY_Test_Case {
 	}
 
 	/**
+	 * The app's reviews list shows only the reviews due, like the panel.
+	 */
+	public function test_review_list_leaves_out_postponed_reviews(): void {
+		$due       = $this->make_active( $this->mine, array( 'type' => 'event', 'reference_date' => '2026-09-01' ) );
+		$postponed = $this->make_active( $this->mine, array( 'type' => 'event', 'reference_date' => '2026-09-01' ) );
+		DFXPRAY_Intentions::get_instance()->process_due();
+		$this->assertTrue( DFXPRAY_Intentions::get_instance()->postpone( $postponed, '2026-10-30' ) );
+
+		$this->assertSame(
+			array( $due ),
+			array_column(
+				$this->call(
+					'list',
+					array(
+						'group_id' => $this->mine,
+						'status'   => 'review',
+					)
+				)['data']['items'],
+				'id'
+			)
+		);
+	}
+
+	/**
 	 * The list puts the urgent ones first, then the most recent requests.
 	 */
 	public function test_list_order(): void {

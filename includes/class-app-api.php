@@ -324,6 +324,7 @@ final class DFXPRAY_App_API {
 			'status'       => self::LISTS[ $status ] ?? self::LISTS['current'],
 			'urgent_first' => true,
 			'to_ask'       => 'ask' === $status,
+			'due'          => 'review' === $status,
 		);
 		if ( '' !== trim( $search ) ) {
 			$args['search'] = sanitize_text_field( $search );
