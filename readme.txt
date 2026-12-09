@@ -4,7 +4,7 @@ Tags: prayer, church, parish, prayer requests, whatsapp
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.2612090
+Stable tag: 1.0.2612091
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -85,6 +85,9 @@ Each request carries an `X-DFXPray-Signature` header: `sha256=` followed by the 
 4. The monthly digest.
 
 == Changelog ==
+
+= 1.0.2612091 =
+* The day an intention reached the list ("listed on") is now honoured when a leader creates it, not only when editing it: an intention backdated on creation no longer shows up as news in "Especially".
 
 = 1.0.2612090 =
 * A review postponed to a future date no longer counts as due: the "Reviews due" line of the leaders' digest, the Reviews tab and its counter, and the app's reviews list only show it when its day comes.

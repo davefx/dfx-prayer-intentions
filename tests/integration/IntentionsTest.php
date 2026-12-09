@@ -613,6 +613,41 @@ class IntentionsTest extends DFXPRAY_Test_Case {
 	}
 
 	/**
+	 * The day it reached the list can be given when a leader creates it,
+	 * with the same rules as when editing; without it, it is now.
+	 */
+	public function test_listed_on_is_honoured_on_creation(): void {
+		$i = $this->intentions;
+
+		$id = $this->make_active(
+			$this->group,
+			array(
+				'asked_on'  => '2026-09-20',
+				'listed_on' => '2026-09-21',
+			)
+		);
+		$this->assertSame( '2026-09-21 10:00:00', $i->get( $id )['activated_at'] );
+
+		$this->assertSame( '2026-09-24 10:00:00', $i->get( $this->make_active( $this->group, array( 'asked_on' => '2026-09-20' ) ) )['activated_at'] );
+
+		foreach ( array( '2026-09-19', '2026-09-25', '2026-02-30' ) as $bad ) {
+			$this->assertWPError(
+				$i->create(
+					$this->group,
+					$this->form_data(
+						array(
+							'summary'   => 'Summary',
+							'asked_on'  => '2026-09-20',
+							'listed_on' => $bad,
+						)
+					),
+					'manual'
+				)
+			);
+		}
+	}
+
+	/**
 	 * A one-off intention can stand in for the usual one of the same group
 	 * while it lasts: the usual one leaves the listing and comes back by
 	 * itself when the one-off ends. It can be neither itself, nor another

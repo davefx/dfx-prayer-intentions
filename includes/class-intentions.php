@@ -164,6 +164,11 @@ final class DFXPRAY_Intentions {
 			return $asked_on;
 		}
 
+		$listed_on = $manual ? $this->listed_on( $data, array( 'activated_at' => $now ), $asked_on ) : null;
+		if ( is_wp_error( $listed_on ) ) {
+			return $listed_on;
+		}
+
 		if ( $manual && '' === $record['summary'] ) {
 			return $this->summary_required_error();
 		}
@@ -185,7 +190,7 @@ final class DFXPRAY_Intentions {
 		);
 
 		if ( $manual ) {
-			$record['activated_at'] = $now;
+			$record['activated_at'] = $listed_on;
 			$record['next_review']  = $record['next_review'] ?? DFXPRAY_Lifecycle::get_instance()->initial_review_date( $record['type'], $record['reference_date'], $group_id );
 		}
 
