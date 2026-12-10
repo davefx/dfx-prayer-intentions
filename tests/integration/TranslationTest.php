@@ -176,6 +176,75 @@ class TranslationTest extends DFXPRAY_Test_Case {
 	}
 
 	/**
+	 * The adoration in Spanish: "nuestro hermano", kinship read from the
+	 * Spanish words, and the fixed texts.
+	 */
+	public function test_adoration_in_spanish(): void {
+		$group = $this->make_group();
+		DFXPRAY_Settings::get_instance()->save_group( $group, array( 'member_prefix' => 'N.H.' ) );
+		$departed = array(
+			'requester_is_member' => true,
+			'type'                => 'deceased',
+			'reference_date'      => '2026-09-20',
+			'summary'             => 'descanse en paz',
+		);
+		$this->make_active(
+			$group,
+			$departed + array(
+				'requester_name'   => 'Teo',
+				'beneficiary_name' => 'Antonio',
+				'relationship'     => 'amigo de',
+			)
+		);
+		$this->make_active(
+			$group,
+			$departed + array(
+				'requester_name'   => 'Juan Tomás',
+				'beneficiary_name' => 'Manuel',
+				'relationship'     => 'sobrino de',
+			)
+		);
+		$this->make_active(
+			$group,
+			$departed + array(
+				'requester_name'   => 'Borja',
+				'beneficiary_name' => 'MariPepa',
+				'relationship'     => 'madre de',
+			)
+		);
+		$this->make_active(
+			$group,
+			$departed + array(
+				'requester_name'           => 'Luis',
+				'beneficiary_name'         => 'Hermano',
+				'beneficiary_display_name' => 'El hermano de una hermana de Emaús',
+				'relationship'             => '',
+			)
+		);
+		$this->make_active(
+			$group,
+			array(
+				'requester_name'           => 'Axel',
+				'requester_is_member'      => true,
+				'beneficiary_name'         => 'Hija',
+				'beneficiary_display_name' => 'La hija de N.H. Axel',
+				'relationship'             => '',
+				'topic'                    => 'health',
+				'summary'                  => 'depresión',
+			)
+		);
+
+		$material = DFXPRAY_Adoration::get_instance()->material( $group );
+
+		$this->assertSame( array( 'MariPepa, madre de nuestro hermano Borja', 'Manuel, sobrino de nuestro hermano Juan', 'Antonio, amigo de nuestro hermano Teo' ), array_column( $material['departed'], 'person' ) );
+		$this->assertSame( array( 'La hija de nuestro hermano Axel' ), array_column( $material['sick'], 'person' ) );
+		$this->assertSame( 'septiembre', $material['month'] );
+		$this->assertStringStartsWith( 'Señor Jesús, presente en el Santísimo Sacramento', $material['intro'] );
+		$this->assertStringContainsString( 'por los solteros que buscan pareja', $material['closing'] );
+		$this->assertSame( 'Todo esto te lo presentamos, Señor, por intercesión de María, nuestra Madre. Amén.', $material['ending'] );
+	}
+
+	/**
 	 * Every string of the catalogue is translated.
 	 */
 	public function test_catalogue_is_complete(): void {

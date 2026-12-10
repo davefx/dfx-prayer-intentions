@@ -106,6 +106,9 @@ final class DFXPRAY_App_API {
 			case 'index':
 				return $this->index( (int) ( $request['group_id'] ?? 0 ), 'monthly' === ( $request['edition'] ?? '' ) ? 'monthly' : 'daily' );
 
+			case 'adoration':
+				return $this->adoration( (int) ( $request['group_id'] ?? 0 ) );
+
 			case 'list':
 				return $this->list_intentions( (int) ( $request['group_id'] ?? 0 ), (string) ( $request['status'] ?? 'current' ), (string) ( $request['q'] ?? '' ) );
 
@@ -306,6 +309,19 @@ final class DFXPRAY_App_API {
 				'shared_at' => null !== $shared ? substr( $shared, 11, 5 ) : '',
 			)
 		);
+	}
+
+	/**
+	 * The material for the prayers of the group's monthly adoration.
+	 *
+	 * @param int $group_id Group.
+	 */
+	private function adoration( int $group_id ): array {
+		if ( ! DFXPRAY_Permissions::get_instance()->can_manage_group( $group_id ) ) {
+			return $this->forbidden();
+		}
+
+		return $this->success( DFXPRAY_Adoration::get_instance()->material( $group_id ) );
 	}
 
 	/**

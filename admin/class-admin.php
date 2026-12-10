@@ -551,6 +551,24 @@ final class DFXPRAY_Admin {
 				'label' => __( 'Monthly list header', 'dfx-prayer-intentions' ),
 				'help'  => __( 'Placeholders: {date}, {long_date}.', 'dfx-prayer-intentions' ),
 			),
+			'adoration_member_prefix'  => array(
+				'type'  => 'text',
+				'label' => __( 'How members are named at the adoration', 'dfx-prayer-intentions' ),
+				'help'  => __( 'Goes before each member in the material for the prayers of the monthly adoration.', 'dfx-prayer-intentions' ),
+			),
+			'adoration_intro'          => array(
+				'type'  => 'textarea',
+				'label' => __( 'Introduction of the adoration', 'dfx-prayer-intentions' ),
+			),
+			'adoration_closing'        => array(
+				'type'  => 'textarea',
+				'label' => __( 'Petitions said every month at the adoration', 'dfx-prayer-intentions' ),
+				'help'  => __( 'They go at the end, before the closing words.', 'dfx-prayer-intentions' ),
+			),
+			'adoration_ending'         => array(
+				'type'  => 'textarea',
+				'label' => __( 'Closing words of the adoration', 'dfx-prayer-intentions' ),
+			),
 			'index_footer'             => array(
 				'type'  => 'textarea',
 				'label' => __( 'Index footer', 'dfx-prayer-intentions' ),
@@ -697,7 +715,7 @@ final class DFXPRAY_Admin {
 	public function setting_sections( string $scope ): array {
 		$sections = array(
 			__( 'Deadlines', 'dfx-prayer-intentions' ) => array( 'event_grace_days', 'deceased_days', 'daily_deceased_days', 'daily_news_days', 'daily_birthdays', 'deceased_auto_close', 'ongoing_review_days', 'thanksgiving_days', 'daily_thanks_days', 'monthly_thanks_days', 'thanksgiving_auto_close', 'keep_active_days' ),
-			__( 'Texts', 'dfx-prayer-intentions' )     => array( 'confirmation_message', 'index_header', 'monthly_header', 'index_footer', 'index_section_emojis', 'index_layout', 'member_prefix', 'digest_include_comments' ),
+			__( 'Texts', 'dfx-prayer-intentions' )     => array( 'confirmation_message', 'index_header', 'monthly_header', 'adoration_member_prefix', 'adoration_intro', 'adoration_closing', 'adoration_ending', 'index_footer', 'index_section_emojis', 'index_layout', 'member_prefix', 'digest_include_comments' ),
 			__( 'Schedules', 'dfx-prayer-intentions' ) => array( 'digest_time', 'digest_when_empty', 'alert_lead_minutes', 'alert_at_exact_time', 'quiet_start', 'quiet_end' ),
 			__( 'Personal data in messages', 'dfx-prayer-intentions' ) => array( 'notice_full_text', 'digest_phones' ),
 		);

@@ -2,13 +2,13 @@
 
 English version: [DFX Prayer Intentions User Manual](../en/README.md)
 
-Versión 1.0.2612091 · diciembre de 2026
+Versión 1.0.2612100 · diciembre de 2026
 
 Este manual también está en el propio panel, en «Intenciones de oración › Manual», con sus capturas.
 
 ## Qué es y para quién
 
-DFX Prayer Intentions ayuda a los responsables de un grupo de oración a llevar las intenciones que reciben, decidir cómo se nombra a cada persona y compartir cada día un mensaje con el grupo. Este manual cubre la versión 1.0.2612091 del plugin para WordPress y su app para el móvil.
+DFX Prayer Intentions ayuda a los responsables de un grupo de oración a llevar las intenciones que reciben, decidir cómo se nombra a cada persona y compartir cada día un mensaje con el grupo. Este manual cubre la versión 1.0.2612100 del plugin para WordPress y su app para el móvil.
 
 Las capturas de este manual son de una web de pruebas con datos inventados.
 
@@ -291,6 +291,15 @@ Reúne todas las intenciones vigentes, sin importar si son diarias o mensuales, 
 
 La sección de estudios termina siempre con una línea genérica, «Por quienes estudian, se examinan, opositan o buscan trabajo», así que los exámenes sueltos no necesitan intención propia.
 
+### Las preces de la adoración
+
+Para leer ante el Santísimo, la lista mensual se convierte en preces en prosa: una introducción, los difuntos, los enfermos agrupados por lo que padecen, el trabajo y los estudios, la parroquia y el país, las acciones de gracias, unas peticiones fijas de cada mes y unas palabras de cierre. El plugin no las redacta: prepara el material (la operación `adoration` de la API de la app) y quien las escribe agrupa y redacta. En ese material:
+
+- Los miembros se nombran con «Cómo se nombra a los miembros en la adoración» («nuestro hermano»), también donde un nombre visible lleva el prefijo del grupo.
+- Los difuntos van ordenados: primero los hermanos, luego sus padres, hijos, hermanos y cónyuges, luego el resto de su familia (abuelos, tíos, sobrinos, primos, cuñados, suegros…) y al final amigos y conocidos.
+- Quien no tiene nombre propio («El hermano de una hermana de Emaús») se deja fuera, salvo que sea familia directa de un hermano que prefiere no dar el nombre («La hija de nuestro hermano Axel»).
+- La introducción, las peticiones fijas (por defecto, por las vocaciones, los novios y los solteros que buscan pareja) y el cierre se cambian en los ajustes.
+
 ### Encabezado, pie y longitud
 
 El encabezado y el pie se cambian en los ajustes, con `{date}` (dd/mm) y `{long_date}` («Jueves, 19 de noviembre de 2026»). Si el mensaje pasa de 4.000 caracteres, la pestaña «Resumen diario» avisa de que puede ser largo para leerlo de una vez.
@@ -413,6 +422,10 @@ Al guardar «Ajustes del grupo» por primera vez, el grupo se queda con todos lo
 | «Mensaje tras enviar el formulario» | «Gracias. Hemos recibido tu petición y rezaremos por ella.» |
 | «Encabezado del índice» | «🙏 *Intenciones activas* – {date}» |
 | «Encabezado de la lista mensual» | «*Intenciones del mes*» y la fecha larga |
+| «Cómo se nombra a los miembros en la adoración» | «nuestro hermano» |
+| «Introducción de la adoración» | «Señor Jesús, presente en el Santísimo Sacramento: esta noche venimos ante ti…» |
+| «Peticiones fijas de cada mes en la adoración» | Por las vocaciones, por los novios y por los solteros que buscan pareja |
+| «Palabras de cierre de la adoración» | «Todo esto te lo presentamos, Señor, por intercesión de María, nuestra Madre. Amén.» |
 | «Pie del índice» | Vacío |
 | «Formato del índice» | «Por tipo» |
 | «Prefijo para los miembros del grupo» | Vacío (por ejemplo, «N.H.») |

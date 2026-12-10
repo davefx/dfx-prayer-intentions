@@ -316,7 +316,7 @@ final class DFXPRAY_Formatter {
 	 *
 	 * @param array $intention Intention.
 	 */
-	private function summary_without_name( array $intention ): string {
+	public function summary_without_name( array $intention ): string {
 		$summary = trim( (string) $intention['summary'] );
 		$person  = ! empty( $intention['beneficiary_is_requester'] ) ? 'requester' : 'beneficiary';
 		$full    = trim( (string) ( $intention[ $person . '_name' ] ?? '' ) );

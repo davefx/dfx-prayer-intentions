@@ -72,7 +72,7 @@ final class DFXPRAY_Settings {
 	/**
 	 * Keys holding multi-line text.
 	 */
-	private const TEXT_KEYS = array( 'confirmation_message', 'index_header', 'index_footer', 'subprocessors' );
+	private const TEXT_KEYS = array( 'confirmation_message', 'index_header', 'index_footer', 'subprocessors', 'adoration_intro', 'adoration_closing', 'adoration_ending' );
 
 	/**
 	 * Allowed values for enumerated keys.
@@ -143,6 +143,10 @@ final class DFXPRAY_Settings {
 			'index_footer'             => '',
 			/* translators: {long_date} is replaced with the full date. */
 			'monthly_header'           => __( "*Prayer intentions of the month*\n_{long_date}_", 'dfx-prayer-intentions' ),
+			'adoration_member_prefix'  => __( 'our brother', 'dfx-prayer-intentions' ),
+			'adoration_intro'          => __( 'Lord Jesus, present in the Blessed Sacrament: tonight we come before you with everything our brothers have entrusted to us this month, and we leave it in your hands.', 'dfx-prayer-intentions' ),
+			'adoration_closing'        => __( "We pray for vocations to the priesthood and the religious life: call many young people to follow you and give them a generous heart to answer you.\nFor engaged couples, that they prepare their marriage with you at the centre; and for single people looking for a partner, that they find the person with whom to form a family according to your will.", 'dfx-prayer-intentions' ),
+			'adoration_ending'         => __( 'We present all this to you, Lord, through the intercession of Mary, our Mother. Amen.', 'dfx-prayer-intentions' ),
 			'index_section_emojis'     => false,
 			'index_layout'             => 'by_type',
 			'member_prefix'            => '',

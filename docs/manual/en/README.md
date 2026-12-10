@@ -2,13 +2,13 @@
 
 Versión en español: [Manual de DFX Prayer Intentions](../es/README.md)
 
-Version 1.0.2612091 · December 2026
+Version 1.0.2612100 · December 2026
 
 This manual is also in the panel itself, under "Prayer intentions › Manual", with its screenshots.
 
 ## What it is and who it is for
 
-DFX Prayer Intentions helps the leaders of a prayer group keep track of the intentions they receive, decide how each person is named, and share a message with the group every day. This manual covers version 1.0.2612091 of the WordPress plugin and of its app for phones.
+DFX Prayer Intentions helps the leaders of a prayer group keep track of the intentions they receive, decide how each person is named, and share a message with the group every day. This manual covers version 1.0.2612100 of the WordPress plugin and of its app for phones.
 
 The screenshots in this manual come from a test site with made-up data.
 
@@ -291,6 +291,15 @@ It gathers all the current intentions, whether daily or monthly, to read them at
 
 The studies section always ends with a generic line, "For those who study, sit exams or look for work", so single exams do not need an intention of their own.
 
+### The prayers of the adoration
+
+To be read before the Blessed Sacrament, the monthly list becomes prayers in prose: an introduction, the departed, the sick grouped by what they suffer, work and studies, the parish and the country, the thanksgivings, some petitions said every month and the closing words. The plugin does not write them: it prepares the material (the `adoration` operation of the app's API) and whoever writes them groups and words them. In that material:
+
+- Members are named with "How members are named at the adoration" ("our brother"), also where a visible name carries the group's prefix.
+- The departed are in order: our brothers first, then their parents, children, siblings and spouses, then the rest of their family (grandparents, uncles, nephews, cousins, in-laws…) and last friends and acquaintances.
+- Someone with no name of their own ("The brother of a sister of Emmaus") is left out, unless they are close family of a brother who prefers not to give the name ("The daughter of our brother Axel").
+- The introduction, the petitions said every month (by default, for vocations, engaged couples and single people looking for a partner) and the closing words are changed in the settings.
+
 ### Header, footer and length
 
 The header and the footer are changed in the settings, with `{date}` (dd/mm) and `{long_date}` ("Thursday, November 19, 2026"). If the message goes over 4,000 characters, the "Daily digest" tab warns that it may be long to read in one go.
@@ -413,6 +422,10 @@ The first time "Group settings" is saved, the group keeps all the values of that
 | "Message after sending the form" | "Thank you. We have received your request and will pray for it." |
 | "Index header" | "🙏 *Active intentions* – {date}" |
 | "Monthly list header" | "*Prayer intentions of the month*" and the long date |
+| "How members are named at the adoration" | "our brother" |
+| "Introduction of the adoration" | "Lord Jesus, present in the Blessed Sacrament: tonight we come before you…" |
+| "Petitions said every month at the adoration" | For vocations, engaged couples and single people looking for a partner |
+| "Closing words of the adoration" | "We present all this to you, Lord, through the intercession of Mary, our Mother. Amen." |
 | "Index footer" | Empty |
 | "Index layout" | "By kind" |
 | "Prefix for members of the group" | Empty (for example, "Bro.") |

@@ -283,16 +283,7 @@ final class DFXPRAY_Index_Composer {
 	 * @return array<string, string[]> Section key => lines.
 	 */
 	private function monthly_sections( array $intentions, int $group_id ): array {
-		$since   = $this->departed_since( 'monthly_thanks_days', $group_id );
-		$closed  = DFXPRAY_Intentions::get_instance()->query(
-			$group_id,
-			array(
-				'status' => 'closed',
-				'type'   => 'thanksgiving',
-			)
-		);
-		$closed  = array_filter( $closed, static fn( $i ) => ( $i['reference_date'] ?? substr( (string) $i['created_at'], 0, 10 ) ) >= $since );
-		$buckets = $this->buckets( array_merge( $intentions, $closed ), $this->departed_since( 'deceased_days', $group_id ) );
+		$buckets = $this->monthly_buckets( $intentions, $group_id );
 		$lines   = fn( array $items ): array => array_map( fn( $intention ) => $this->line( $intention, false ), $items );
 
 		return array(
@@ -305,6 +296,40 @@ final class DFXPRAY_Index_Composer {
 			'thanks'   => $lines( $buckets['thanks'] ),
 			'departed' => $lines( $buckets['departed'] ),
 		);
+	}
+
+	/**
+	 * The intentions of the monthly list of a group, in its buckets: first
+	 * (immediate), urgent, health, studies, economic, general, current,
+	 * thanks (closed ones of the month too) and departed of the month.
+	 *
+	 * @param int $group_id Group ID.
+	 * @return array<string, array[]>
+	 */
+	public function monthly_intentions( int $group_id ): array {
+		return $this->monthly_buckets( DFXPRAY_Intentions::get_instance()->listable( $group_id ), $group_id );
+	}
+
+	/**
+	 * The buckets of the monthly list, from the listable intentions plus the
+	 * thanksgivings closed within the month.
+	 *
+	 * @param array[] $intentions Listable intentions.
+	 * @param int     $group_id   Group ID.
+	 * @return array<string, array[]>
+	 */
+	private function monthly_buckets( array $intentions, int $group_id ): array {
+		$since  = $this->departed_since( 'monthly_thanks_days', $group_id );
+		$closed = DFXPRAY_Intentions::get_instance()->query(
+			$group_id,
+			array(
+				'status' => 'closed',
+				'type'   => 'thanksgiving',
+			)
+		);
+		$closed = array_filter( $closed, static fn( $i ) => ( $i['reference_date'] ?? substr( (string) $i['created_at'], 0, 10 ) ) >= $since );
+
+		return $this->buckets( array_merge( $intentions, $closed ), $this->departed_since( 'deceased_days', $group_id ) );
 	}
 
 	/**

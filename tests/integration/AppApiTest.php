@@ -164,6 +164,27 @@ class AppApiTest extends DFXPRAY_Test_Case {
 	}
 
 	/**
+	 * The material of the monthly adoration, only for the group's leaders.
+	 */
+	public function test_adoration_material(): void {
+		$this->make_active(
+			$this->mine,
+			array(
+				'beneficiary_name' => 'Carmen Ruiz',
+				'topic'            => 'health',
+				'summary'          => 'por su salud',
+			)
+		);
+
+		$result = $this->call( 'adoration', array( 'group_id' => $this->mine ) );
+
+		$this->assertTrue( $result['ok'] );
+		$this->assertSame( DFXPRAY_Adoration::get_instance()->material( $this->mine ), $result['data'] );
+		$this->assertSame( array( 'Carmen, madre de Luis' ), array_column( $result['data']['sick'], 'person' ) );
+		$this->assertSame( 'forbidden', $this->call( 'adoration', array( 'group_id' => $this->other ) )['code'] );
+	}
+
+	/**
 	 * Lists by state, with the line the index would show, and a search.
 	 */
 	public function test_list(): void {
