@@ -4,7 +4,7 @@ Tags: prayer, church, parish, prayer requests, whatsapp
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.2612100
+Stable tag: 1.0.2612101
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -85,6 +85,9 @@ Each request carries an `X-DFXPray-Signature` header: `sha256=` followed by the 
 4. The monthly digest.
 
 == Changelog ==
+
+= 1.0.2612101 =
+* Adoration material: only the departed and the sick are left out for having no name; an intention for something ("The confirmations in the parish") is kept.
 
 = 1.0.2612100 =
 * New: material for the prayers of the monthly adoration (the `adoration` operation of the app's API): the month's intentions with members named as "our brother" and whose relative or friend each person is, the departed ordered by kinship (our brothers, their close family, the rest of their family, friends and acquaintances), anonymous relatives of anonymous people left out, and the group's introduction, petitions said every month and closing words, editable in the settings.

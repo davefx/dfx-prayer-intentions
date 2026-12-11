@@ -56,22 +56,25 @@ final class DFXPRAY_Adoration {
 			'departed' => $departed,
 			'urgent'   => $this->items( $urgent, $group_id ),
 			'sick'     => $this->items( $buckets['health'], $group_id ),
-			'studies'  => $this->items( $buckets['studies'], $group_id ),
-			'economic' => $this->items( $buckets['economic'], $group_id ),
-			'general'  => $this->items( $buckets['general'], $group_id ),
-			'current'  => $this->items( $buckets['current'], $group_id ),
-			'thanks'   => $this->items( $thanks, $group_id ),
+			'studies'  => $this->items( $buckets['studies'], $group_id, false ),
+			'economic' => $this->items( $buckets['economic'], $group_id, false ),
+			'general'  => $this->items( $buckets['general'], $group_id, false ),
+			'current'  => $this->items( $buckets['current'], $group_id, false ),
+			'thanks'   => $this->items( $thanks, $group_id, false ),
 		);
 	}
 
 	/**
-	 * The intentions as items to pray for, without the anonymous ones.
+	 * The intentions as items to pray for. Among the departed and the sick,
+	 * who are people, the anonymous ones are left out; other sections may
+	 * pray for something ("The confirmations in the parish").
 	 *
-	 * @param array[] $intentions Intentions.
-	 * @param int     $group_id   Group ID.
+	 * @param array[] $intentions     Intentions.
+	 * @param int     $group_id       Group ID.
+	 * @param bool    $only_named     Whether to leave out the anonymous.
 	 * @return array[] Items: id, type, topic, priority, person, summary, date, kinship.
 	 */
-	private function items( array $intentions, int $group_id ): array {
+	private function items( array $intentions, int $group_id, bool $only_named = true ): array {
 		$items = array();
 
 		foreach ( $intentions as $intention ) {
@@ -81,7 +84,7 @@ final class DFXPRAY_Adoration {
 			}
 
 			$kinship = $this->kinship( $intention, $person, $group_id );
-			if ( 'direct' !== $kinship && $this->is_anonymous( $person ) ) {
+			if ( $only_named && 'direct' !== $kinship && $this->is_anonymous( $person ) ) {
 				continue;
 			}
 

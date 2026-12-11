@@ -177,6 +177,26 @@ class AdorationTest extends DFXPRAY_Test_Case {
 	}
 
 	/**
+	 * Only people are left out for having no name: an intention for
+	 * something ("The confirmations in the parish") stays.
+	 */
+	public function test_intentions_for_something_are_not_anonymous(): void {
+		$this->make_active(
+			$this->group,
+			array(
+				'requester_name'           => 'David',
+				'requester_is_member'      => true,
+				'beneficiary_name'         => 'Confirmations',
+				'beneficiary_display_name' => 'The confirmations in the parish',
+				'relationship'             => '',
+				'summary'                  => 'for all who are confirmed',
+			)
+		);
+
+		$this->assertSame( array( 'The confirmations in the parish' ), $this->persons( DFXPRAY_Adoration::get_instance()->material( $this->group ), 'general' ) );
+	}
+
+	/**
 	 * The sections of the monthly list, each with person, summary and
 	 * priority; the urgent ones apart, the departed always with the
 	 * departed, the thanks of the month, and the group's fixed texts.

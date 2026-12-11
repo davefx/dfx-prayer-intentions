@@ -2,13 +2,13 @@
 
 English version: [DFX Prayer Intentions User Manual](../en/README.md)
 
-Versión 1.0.2612100 · diciembre de 2026
+Versión 1.0.2612101 · diciembre de 2026
 
 Este manual también está en el propio panel, en «Intenciones de oración › Manual», con sus capturas.
 
 ## Qué es y para quién
 
-DFX Prayer Intentions ayuda a los responsables de un grupo de oración a llevar las intenciones que reciben, decidir cómo se nombra a cada persona y compartir cada día un mensaje con el grupo. Este manual cubre la versión 1.0.2612100 del plugin para WordPress y su app para el móvil.
+DFX Prayer Intentions ayuda a los responsables de un grupo de oración a llevar las intenciones que reciben, decidir cómo se nombra a cada persona y compartir cada día un mensaje con el grupo. Este manual cubre la versión 1.0.2612101 del plugin para WordPress y su app para el móvil.
 
 Las capturas de este manual son de una web de pruebas con datos inventados.
 
@@ -297,7 +297,7 @@ Para leer ante el Santísimo, la lista mensual se convierte en preces en prosa: 
 
 - Los miembros se nombran con «Cómo se nombra a los miembros en la adoración» («nuestro hermano»), también donde un nombre visible lleva el prefijo del grupo.
 - Los difuntos van ordenados: primero los hermanos, luego sus padres, hijos, hermanos y cónyuges, luego el resto de su familia (abuelos, tíos, sobrinos, primos, cuñados, suegros…) y al final amigos y conocidos.
-- Quien no tiene nombre propio («El hermano de una hermana de Emaús») se deja fuera, salvo que sea familia directa de un hermano que prefiere no dar el nombre («La hija de nuestro hermano Axel»).
+- Entre los difuntos y los enfermos, quien no tiene nombre propio («El hermano de una hermana de Emaús») se deja fuera, salvo que sea familia directa de un hermano que prefiere no dar el nombre («La hija de nuestro hermano Axel»).
 - La introducción, las peticiones fijas (por defecto, por las vocaciones, los novios y los solteros que buscan pareja) y el cierre se cambian en los ajustes.
 
 ### Encabezado, pie y longitud
