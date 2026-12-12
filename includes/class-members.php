@@ -19,6 +19,11 @@ final class DFXPRAY_Members {
 	use DFXPRAY_Singleton;
 
 	/**
+	 * Words that go with the surname after them: "de la Torre".
+	 */
+	private const PARTICLES = array( 'de', 'del', 'la', 'las', 'los', 'y' );
+
+	/**
 	 * Longest name.
 	 */
 	public const NAME_MAX_LENGTH = 191;
@@ -390,14 +395,19 @@ final class DFXPRAY_Members {
 		$key     = static fn( string $name ): string => mb_strtolower( remove_accents( $name ) );
 		$short   = array();
 		$counts  = array();
+		$firsts  = array();
 		foreach ( $members as $member ) {
 			$short[ $member['id'] ] = '' !== $member['called'] ? $member['called'] : (string) strtok( $member['name'], ' ' );
 			$k                      = $key( $short[ $member['id'] ] );
 			$counts[ $k ]           = ( $counts[ $k ] ?? 0 ) + 1;
+			$first                  = $key( (string) strtok( $member['name'], ' ' ) );
+			$firsts[ $first ]       = ( $firsts[ $first ] ?? 0 ) + 1;
 		}
 
 		foreach ( $members as $member ) {
-			if ( $counts[ $key( $short[ $member['id'] ] ) ] > 1 ) {
+			$k = $key( $short[ $member['id'] ] );
+			// Two with the same name, or one called just by a first name others share.
+			if ( $counts[ $k ] > 1 || ( $firsts[ $k ] ?? 0 ) > 1 ) {
 				$short[ $member['id'] ] .= $this->surname( $member['name'], $short[ $member['id'] ] );
 			}
 		}
@@ -420,11 +430,15 @@ final class DFXPRAY_Members {
 		if ( mb_strtolower( remove_accents( implode( ' ', array_slice( $words, 0, count( $given ) ) ) ) ) === mb_strtolower( remove_accents( implode( ' ', $given ) ) ) ) {
 			$skip = count( $given );
 		}
+		// Two given names and two surnames ("Enrique Jesús Morón García"): the surname is the third word.
+		if ( 1 === $skip && 4 === count( $words ) && ! array_intersect( array_map( 'mb_strtolower', $words ), self::PARTICLES ) ) {
+			$skip = 2;
+		}
 
 		$surname = array();
 		foreach ( array_slice( $words, $skip ) as $word ) {
 			$surname[] = $word;
-			if ( ! in_array( mb_strtolower( $word ), array( 'de', 'del', 'la', 'las', 'los', 'y' ), true ) ) {
+			if ( ! in_array( mb_strtolower( $word ), self::PARTICLES, true ) ) {
 				break;
 			}
 		}

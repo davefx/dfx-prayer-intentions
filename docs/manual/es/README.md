@@ -2,13 +2,13 @@
 
 English version: [DFX Prayer Intentions User Manual](../en/README.md)
 
-Versión 1.0.2612101 · diciembre de 2026
+Versión 1.0.2612120 · diciembre de 2026
 
 Este manual también está en el propio panel, en «Intenciones de oración › Manual», con sus capturas.
 
 ## Qué es y para quién
 
-DFX Prayer Intentions ayuda a los responsables de un grupo de oración a llevar las intenciones que reciben, decidir cómo se nombra a cada persona y compartir cada día un mensaje con el grupo. Este manual cubre la versión 1.0.2612101 del plugin para WordPress y su app para el móvil.
+DFX Prayer Intentions ayuda a los responsables de un grupo de oración a llevar las intenciones que reciben, decidir cómo se nombra a cada persona y compartir cada día un mensaje con el grupo. Este manual cubre la versión 1.0.2612120 del plugin para WordPress y su app para el móvil.
 
 Las capturas de este manual son de una web de pruebas con datos inventados.
 
@@ -386,7 +386,7 @@ La pestaña «Miembros» guarda a los hermanos del grupo para nombrarlos bien y 
 
 Apunta solo lo necesario para nombrar a cada hermano y recordar su cumpleaños. No escribas en las notas datos de salud ni otros datos sensibles.
 
-Si dos miembros se nombrarían igual, el mensaje añade el primer apellido para distinguirlos.
+Si dos miembros se nombrarían igual, o si a uno se le llama solo por un nombre de pila que comparte con otros (como «Ramón» habiendo varios Ramones), el mensaje añade su primer apellido. Con un mote, o con un nombre que nadie más tiene, no hace falta.
 
 «Editar» abre los campos de un miembro con «Guardar» y «Borrar». Cuidado: «Borrar» no pide confirmación. «Añadir un miembro», al final, crea uno nuevo.
 

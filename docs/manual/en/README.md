@@ -2,13 +2,13 @@
 
 Versión en español: [Manual de DFX Prayer Intentions](../es/README.md)
 
-Version 1.0.2612101 · December 2026
+Version 1.0.2612120 · December 2026
 
 This manual is also in the panel itself, under "Prayer intentions › Manual", with its screenshots.
 
 ## What it is and who it is for
 
-DFX Prayer Intentions helps the leaders of a prayer group keep track of the intentions they receive, decide how each person is named, and share a message with the group every day. This manual covers version 1.0.2612101 of the WordPress plugin and of its app for phones.
+DFX Prayer Intentions helps the leaders of a prayer group keep track of the intentions they receive, decide how each person is named, and share a message with the group every day. This manual covers version 1.0.2612120 of the WordPress plugin and of its app for phones.
 
 The screenshots in this manual come from a test site with made-up data.
 
@@ -386,7 +386,7 @@ The "Members" tab keeps the members of the group, to name them properly and to p
 
 Write down only what is needed to name each member and remember their birthday. Do not write health data or other sensitive data in the notes.
 
-If two members would be named the same way, the message adds the first surname to tell them apart.
+If two members would be named the same way, or one is called just by a first name other members share (such as "Ramón" when there are several), the message adds his first surname. With a nickname, or a name nobody else has, there is no need.
 
 "Edit" opens a member's fields with "Save" and "Delete". Careful: "Delete" does not ask for confirmation. "Add a member", at the end, creates a new one.
 

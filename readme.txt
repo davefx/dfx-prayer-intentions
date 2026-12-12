@@ -4,7 +4,7 @@ Tags: prayer, church, parish, prayer requests, whatsapp
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.2612101
+Stable tag: 1.0.2612120
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -85,6 +85,9 @@ Each request carries an `X-DFXPray-Signature` header: `sha256=` followed by the 
 4. The monthly digest.
 
 == Changelog ==
+
+= 1.0.2612120 =
+* When more than one member shares a first name, the one named just by it now carries his surname too ("Ramón Vallvé"), even if the others are called otherwise; a nickname or a name nobody else has needs none. With two given names and two surnames, the surname is the third word ("Enrique Morón").
 
 = 1.0.2612101 =
 * Adoration material: only the departed and the sick are left out for having no name; an intention for something ("The confirmations in the parish") is kept.

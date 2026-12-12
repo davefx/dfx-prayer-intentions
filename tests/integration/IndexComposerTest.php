@@ -1198,6 +1198,47 @@ class IndexComposerTest extends DFXPRAY_Test_Case {
 	}
 
 	/**
+	 * When more than one member has the same first name, the one called just
+	 * by it carries his surname too, even if the others are called
+	 * otherwise ("Ramón García", "Ramón Enrique"); a nickname ("Toni
+	 * Alfonso", "Richard") or a name nobody else has needs none. With two
+	 * given names and two surnames, the surname is the third word.
+	 */
+	public function test_a_shared_first_name_always_carries_the_surname(): void {
+		$members = DFXPRAY_Members::get_instance();
+		$ids     = array();
+		foreach (
+			array(
+				array( 'Ramón García Sanz', 'Ramón García' ),
+				array( 'Ramón Enrique Navarro Huamán', 'Ramón Enrique' ),
+				array( 'Ramón Vallvé Bethencourt', '' ),
+				array( 'Enrique Jesús Morón García', '' ),
+				array( 'Enrique Blázquez', 'Enrique Blázquez' ),
+				array( 'Ricardo Comín Jarillo', '' ),
+				array( 'Ricardo López Francos', 'Richard' ),
+				array( 'Antonio Alfonso', 'Toni Alfonso' ),
+				array( 'Antonio Capilla Matarredona', 'Antonio Capilla' ),
+				array( 'Teo Martín', '' ),
+			) as $member
+		) {
+			$ids[] = $members->create(
+				$this->group,
+				array(
+					'name'   => $member[0],
+					'called' => $member[1],
+				)
+			);
+		}
+
+		$short = $members->short_names( $this->group );
+
+		$this->assertSame(
+			array( 'Ramón García', 'Ramón Enrique', 'Ramón Vallvé', 'Enrique Morón', 'Enrique Blázquez', 'Ricardo Comín', 'Richard', 'Toni Alfonso', 'Antonio Capilla', 'Teo' ),
+			array_map( static fn( $id ) => $short[ $id ], $ids )
+		);
+	}
+
+	/**
 	 * A member who has died is remembered on the anniversary of his death,
 	 * not on his birthday.
 	 */
